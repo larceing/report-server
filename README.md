@@ -47,6 +47,8 @@ Si la plantilla lee de la base de datos, la app solo manda sus parámetros:
 Lo que mande además en `datos` se suma a lo que sale de las consultas. Sin un parámetro, `400`; si la
 base de datos no responde, `502`.
 
+La misma API está en `/api/v1/`, descrita en `/api/v1/openapi.json`. Los errores llevan además una `clave` estable.
+
 `GET /api/plantillas` (con la llave) devuelve `[{ nombre, titulo, grupo, formatos, parametros }]`;
 `GET /api/plantillas?grupo=pedido`, solo las de ese grupo (para ofrecer «Pedido de venta», «Pedido de
 compra»… y generar la elegida).
@@ -111,8 +113,8 @@ texto (`2026-10-12`), listas para `comoFecha`.
 
 ## Llevarlas a otro sitio
 
-Una app puede enlazar directamente a una plantilla: `<dirección del Report Server>/#editar=<nombre>`
-abre el diseñador con ella (si ya hay sesión).
+Una app puede enlazar directamente a una plantilla: `<dirección del Report Server>/#/plantillas/<nombre>`
+(o la de siempre, `#editar=<nombre>`) abre el diseñador con ella (si ya hay sesión).
 
 **Descargar** da una plantilla (diseño, grupo, consultas y datos de ejemplo) en un `.json`; **Descargar
 todas** da todas en `informes.json`, para guardarlas en una carpeta o pasarlas de DEV a PRO.
@@ -140,8 +142,19 @@ versión (`sha-xxxxxxx`, la del último push a `main`), probar en `dev.<dominio>
 ## En local
 
 ```
-npm install
-npm run web    # empaqueta el diseñador en public/js
-npm test       # con RS_PRUEBA_BD=host:puerto:usuario:clave:base prueba también las consultas
-RS_DATOS=./datos node server.js   # http://localhost:3000, sin Keycloak
+npm ci && (cd interfaz && npm ci && npm run build)
+RS_DATOS=./datos npm start     # http://localhost:3000, sin Keycloak (solo fuera de producción)
+npm run lint && npm run cobertura   # con RS_PRUEBA_BD=host:puerto:usuario:clave:base, también el contrato
 ```
+
+## Cómo está hecho
+
+| Carpeta | Qué hay |
+|---|---|
+| `src/modulos/informes` | Plantillas, datos, relleno y generación del PDF |
+| `src/modulos/conexiones` | Bases de datos de las que leen los informes, solo lectura |
+| `src/modulos/llaves`, `cuenta` | Llaves de las apps y entrada con Keycloak |
+| `src/datos` | SQLite y migraciones numeradas |
+| `src/plataforma` | Lo común: errores, seguridad, registro, salud, OpenAPI |
+| `interfaz` | Las pantallas (React y MUI) y el diseñador (pdfme) |
+| `tests/contrato` | Que responda, dibuje y guarde igual que antes del framework |

@@ -9,5 +9,43 @@
     "tipo": "servidor",
     "imagen": "ghcr.io/larceing/report-server",
     "memoria_mb": 512
+  },
+  "icono": "img/report-server.webp",
+  "estandar": "bloqueo",
+  "ficha": {
+    "dueno": "Soporte",
+    "descripcion": "Los informes en PDF de todas las aplicaciones: diseño, datos y registro.",
+    "criticidad": "alta",
+    "datos": [
+      "personales"
+    ]
+  },
+  "conexiones": {
+    "base_de_datos": "sqlite",
+    "consume": [
+      {
+        "servicio": "mariadb",
+        "para": "Leer los datos de los informes; cada conexión se da de alta en la pantalla",
+        "variables": []
+      },
+      {
+        "servicio": "identidad",
+        "para": "Entrada única",
+        "variables": [
+          "KEYCLOAK_ISSUER",
+          "KEYCLOAK_CLIENT_ID",
+          "KEYCLOAK_CLIENT_SECRET"
+        ]
+      }
+    ],
+    "ofrece": [
+      {
+        "api": "/api/v1/",
+        "contrato": "/api/v1/openapi.json",
+        "entidades": [
+          "documento"
+        ]
+      }
+    ]
   }
 }

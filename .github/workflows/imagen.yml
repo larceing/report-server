@@ -16,7 +16,7 @@ permissions:
 jobs:
   comprobar:
     runs-on: ubuntu-latest
-    # Una MariaDB para probar las conexiones y los informes con consultas (tests/bd.js).
+    # Una MariaDB para probar las conexiones y los informes con consultas (tests/contrato).
     services:
       mariadb:
         image: mariadb:11
@@ -34,40 +34,39 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: npm ci
+          cache: npm
+          cache-dependency-path: "**/package-lock.json"
       - name: servidor.json es JSON válido
         run: node -e "JSON.parse(require('fs').readFileSync('servidor.json', 'utf8'))"
-      - name: sintaxis
-        run: for f in server.js src/*.js public/js/app.js tests/*.js; do node --check "$f"; done
-      - name: el diseñador se empaqueta
-        run: npm run web
-      - name: pruebas
+      - name: pantallas
+        working-directory: interfaz
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
+      - name: dependencias, estilo y tipos del servidor
+        run: |
+          npm ci --no-audit --no-fund
+          npm audit --omit=dev --audit-level=high
+          npm run lint
+      - name: pruebas y contrato con las otras apps
         env:
           RS_PRUEBA_BD: 127.0.0.1:3306:rs:prueba-rs:erp
-        run: npm test
-
-  # En cada PR: la imagen se construye, saca el PDF de ejemplo y sirve el diseñador.
-  imagen-prueba:
-    needs: comprobar
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: docker build -t report-server:prueba .
-      - name: arranca y genera el PDF de ejemplo
+        run: npm run cobertura
+      - name: la imagen se construye, contesta y saca un PDF con la memoria que tendrá
         run: |
-          docker run -d --name rs -p 3000:3000 -e NODE_ENV=development report-server:prueba
-          for i in $(seq 1 30); do curl -sf http://127.0.0.1:3000/version/ && break; sleep 1; done
-          curl -sf -o ejemplo.pdf -X POST http://127.0.0.1:3000/api/admin/probar \
-            -H 'Content-Type: application/json' \
+          docker build -t rs-prueba .
+          docker run -d --name rs -m 512m -p 3000:3000 -e NODE_ENV=development rs-prueba
+          for i in $(seq 30); do curl -fsS localhost:3000/version/ && break; sleep 1; done
+          curl -fsS localhost:3000/api/health
+          curl -fsS localhost:3000/ | grep -q "Report Server"
+          for i in $(seq 10); do curl -fsS localhost:3000/api/admin/plantillas | grep -q '"ejemplo"' && break; sleep 1; done
+          curl -fsS -o ejemplo.pdf localhost:3000/api/admin/probar -H 'Content-Type: application/json' \
             -d "{\"plantilla\":\"ejemplo\",\"datos\":$(cat ejemplos/datos.json)}"
           head -c 5 ejemplo.pdf | grep -q '%PDF-'
-          ls -l ejemplo.pdf
-          curl -sf -o /dev/null -w 'disenador.js %{http_code} %{size_download} bytes\n' http://127.0.0.1:3000/js/disenador.js
-          curl -sf -o /dev/null -w 'pdfium.esm.wasm %{http_code} %{content_type}\n' http://127.0.0.1:3000/js/pdfium.esm.wasm
           docker stats --no-stream rs
       - if: failure()
-        run: docker logs rs
+        run: docker logs rs || true
 
   imagen:
     needs: comprobar
@@ -88,6 +87,7 @@ jobs:
             echo "extra=main" >> "$GITHUB_OUTPUT"
           fi
           echo "imagen=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
         with:
@@ -97,6 +97,7 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: .
+          platforms: linux/amd64,linux/arm64
           push: true
           build-args: APP_VERSION=${{ steps.v.outputs.version }}
           tags: |
