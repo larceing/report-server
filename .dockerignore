@@ -1,6 +1,11 @@
 node_modules
-datos
+**/node_modules
+web
+coverage
+/datos
 tests
+**/*.test.js
 .git
-public/js/disenador.js
-public/js/pdfium.esm.wasm
+.github
+.env
+app.env

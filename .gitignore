@@ -1,6 +1,9 @@
 node_modules/
-datos/
+/datos/
 .env
 app.env
-public/js/disenador.js
-public/js/pdfium.esm.wasm
+
+# Lo genera la construcción de la interfaz
+web/
+*.tsbuildinfo
+coverage/
