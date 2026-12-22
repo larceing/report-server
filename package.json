@@ -1,13 +1,15 @@
 {
   "name": "report-server",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Informes en PDF para las apps del servidor DEV/PRO: diseñador en la web (pdfme), llaves por app y registro.",
   "main": "server.js",
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server.js",
-    "test": "node --disable-warning=ExperimentalWarning tests/api.js && node --disable-warning=ExperimentalWarning tests/acceso.js && node --disable-warning=ExperimentalWarning tests/bd.js",
-    "web": "esbuild web/disenador.js --bundle --minify --format=esm --target=es2020 --outfile=public/js/disenador.js --external:node:* --loader:.woff2=dataurl --loader:.ttf=dataurl --log-level=warning && cp node_modules/clawpdf/dist/vendor/pdfium.esm.wasm public/js/"
+    "dev": "node --disable-warning=ExperimentalWarning --watch server.js",
+    "lint": "eslint . && tsc -p .",
+    "test": "node --disable-warning=ExperimentalWarning --test \"src/**/*.test.js\" \"tests/**/*.test.js\"",
+    "cobertura": "c8 --all --src src --include \"src/**/*.js\" --exclude \"**/*.test.js\" --check-coverage --lines 70 --functions 70 npm test"
   },
   "engines": {
     "node": ">=22.13"
@@ -17,10 +19,16 @@
     "@pdfme/generator": "6.2.6",
     "@pdfme/schemas": "6.2.6",
     "express": "^4.21.2",
-    "mysql2": "3.24.6"
+    "mysql2": "^3.27.0"
   },
   "devDependencies": {
-    "@pdfme/ui": "6.2.6",
-    "esbuild": "0.28.2"
+    "@eslint/js": "^9.39.5",
+    "@pdfme/pdf-lib": "6.2.6",
+    "@types/express": "^4.17.25",
+    "@types/node": "^22.20.8",
+    "c8": "^12.0.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1",
+    "typescript": "~5.8.3"
   }
 }

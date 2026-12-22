@@ -1,0 +1,7259 @@
+[
+ {
+  "quien": "nadie",
+  "pide": "GET /version",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "version": "sha-prueba"
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /version/",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "version": "sha-prueba"
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /marca/monograma.png",
+  "estado": 200,
+  "tipo": "image/png",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": "bytes:22700"
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /no-existe",
+  "estado": 404,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No encontrado."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /api/no-existe",
+  "estado": 404,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No encontrado."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "fichero": "",
+  "destino": "/",
+  "cookies": [],
+  "datos": "Found. Redirecting to /"
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/yo",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "usuario": "local",
+   "base": "<rs>"
+  }
+ },
+ {
+  "quien": "pantalla bajo /report-server",
+  "pide": "GET /api/admin/yo",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "usuario": "local",
+   "base": "https://<rs sin http>/report-server"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/plantillas",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "nombre": "ejemplo",
+    "titulo": "Ejemplo: resumen de servicios",
+    "extension": "pdfme",
+    "bytes": 6622,
+    "ejemplo": {
+     "documento": "RS-2026-0014",
+     "fecha": "2026-10-12",
+     "cliente": {
+      "nombre": "Multiforte SL",
+      "nif": "B00000000",
+      "direccion": "C/ Ejemplo 1, Madrid"
+     },
+     "periodo": {
+      "desde": "2026-08-19",
+      "hasta": "2026-10-12"
+     },
+     "lineas": [
+      {
+       "dia": "2026-08-21",
+       "concepto": "Revisión de facturas duplicadas",
+       "horas": 1.5,
+       "importe": 60
+      },
+      {
+       "dia": "2026-09-03",
+       "concepto": "Informe mensual de ventas",
+       "horas": 3,
+       "importe": 120
+      },
+      {
+       "dia": "2026-10-10",
+       "concepto": "Soporte a usuarios",
+       "horas": 2.25,
+       "importe": 90
+      }
+     ],
+     "horas": 6.75,
+     "total": 270,
+     "notas": "Importes sin IVA."
+    },
+    "creada": "<ahora>",
+    "actualizada": "<ahora>",
+    "grupo": "",
+    "origen": {
+     "conexion": "",
+     "parametros": [],
+     "consultas": []
+    },
+    "formatos": [
+     "pdf"
+    ]
+   }
+  ]
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/conexiones",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": []
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/registro",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": []
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/llaves",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": []
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Nombre: minúsculas, números y guiones (resumen, parte-de-horas…)."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"Mal Nombre\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Nombre: minúsculas, números y guiones (resumen, parte-de-horas…)."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"plantilla\":\"{mal\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "La plantilla no es JSON válido."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"plantilla\":{\"schemas\":\"no\"}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Eso no es una plantilla de Report Server."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"plantilla\":{\"basePdf\":\"x\",\"schemas\":[[{\"name\":\"a\"}]]}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "La plantilla no es válida: schemas.0.0.type: Invalid input: expected string, received undefined · schemas.0.0.position: Invalid input: expected object, received undefined · schemas.0.0.width: Invalid input: expected number, received undefined"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"plantilla\":{\"basePdf\":{\"width\":210,\"height\":297,\"padding\":[12,15,12,15]},\"schemas\":[[… (6658)",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Los datos de ejemplo no son JSON válido: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"plantilla\":{\"basePdf\":{\"width\":210,\"height\":297,\"padding\":[12,15,12,15]},\"schemas\":[[… (6658)",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Los datos de ejemplo tienen que ser un objeto o una lista JSON."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"grupo\":\"con espacio\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Grupo: minúsculas, números y guiones (pedido, factura…)."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"origen\":\"{mal\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Los datos del informe no son JSON válido."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"origen\":[]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Los datos del informe no se entienden."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"origen\":{\"conexion\":\"Mal Nombre\"}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Conexión no válida."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"origen\":{\"consultas\":[{\"nombre\":\"a\",\"sql\":\"SELECT 1\"}]}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Elige la conexión de la que leen las consultas."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"origen\":{\"conexion\":\"erp\",\"parametros\":[{\"nombre\":\"a b\"}]}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Parámetro «a b»: letras, números y guion bajo."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"origen\":{\"conexion\":\"erp\",\"parametros\":[{\"nombre\":\"a\"},{\"nombre\":\"a\"}]}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Hay parámetros repetidos."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"origen\":{\"conexion\":\"erp\",\"consultas\":[{\"nombre\":\"parametros\",\"sql\":\"x\"}]}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "«parametros» ya lo usa el informe: pon otro nombre a la consulta."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"origen\":{\"conexion\":\"erp\",\"consultas\":[{\"nombre\":\"a\",\"sql\":\"x\"},{\"nombre\":\"a\",\"sql\":\"y\"}]}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Hay consultas con el mismo nombre."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"origen\":{\"conexion\":\"erp\",\"consultas\":[{\"nombre\":\"a\"}]}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "La consulta «a» está vacía."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"origen\":{\"conexion\":\"erp\",\"consultas\":[{\"sql\":\"x\"}]}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Cada consulta necesita un nombre (pedido, lineas…): letras, números y guion bajo."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"origen\":{\"conexion\":\"erp\",\"consultas\":[{\"nombre\":\"a\",\"sql\":\"xxxxxxxxxxxxxxxxxxxxxxxxx… (20081)",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "La consulta «a» es demasiado larga."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"x\",\"origen\":{\"conexion\":\"erp\",\"consultas\":[{\"nombre\":\"c0\",\"sql\":\"x\"},{\"nombre\":\"c1\",\"sql\"… (343)",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Como mucho 10 consultas por informe."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"resumen\",\"titulo\":\"Resumen\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "nombre": "resumen",
+   "titulo": "Resumen",
+   "extension": "pdfme",
+   "bytes": 77,
+   "ejemplo": {},
+   "creada": "<ahora>",
+   "actualizada": "<ahora>",
+   "grupo": "",
+   "origen": {
+    "conexion": "",
+    "parametros": [],
+    "consultas": []
+   },
+   "formatos": [
+    "pdf"
+   ]
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"resumen\"}",
+  "estado": 409,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Ya hay una plantilla con ese nombre."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/plantillas/resumen/diseno",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "basePdf": {
+    "width": 210,
+    "height": 297,
+    "padding": [
+     15,
+     15,
+     15,
+     15
+    ]
+   },
+   "schemas": [
+    []
+   ]
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "PUT /api/admin/plantillas/resumen",
+  "con": "{\"ejemplo\":{\"documento\":\"RS-2026-0014\",\"fecha\":\"2026-10-12\",\"cliente\":{\"nombre\":\"Multiforte SL\",\"nif… (523)",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "nombre": "resumen",
+   "titulo": "Resumen",
+   "extension": "pdfme",
+   "bytes": 77,
+   "ejemplo": {
+    "documento": "RS-2026-0014",
+    "fecha": "2026-10-12",
+    "cliente": {
+     "nombre": "Multiforte SL",
+     "nif": "B00000000",
+     "direccion": "C/ Ejemplo 1, Madrid"
+    },
+    "periodo": {
+     "desde": "2026-08-19",
+     "hasta": "2026-10-12"
+    },
+    "lineas": [
+     {
+      "dia": "2026-08-21",
+      "concepto": "Revisión de facturas duplicadas",
+      "horas": 1.5,
+      "importe": 60
+     },
+     {
+      "dia": "2026-09-03",
+      "concepto": "Informe mensual de ventas",
+      "horas": 3,
+      "importe": 120
+     },
+     {
+      "dia": "2026-10-10",
+      "concepto": "Soporte a usuarios",
+      "horas": 2.25,
+      "importe": 90
+     }
+    ],
+    "horas": 6.75,
+    "total": 270,
+    "notas": "Importes sin IVA."
+   },
+   "creada": "<ahora>",
+   "actualizada": "<ahora>",
+   "grupo": "",
+   "origen": {
+    "conexion": "",
+    "parametros": [],
+    "consultas": []
+   },
+   "formatos": [
+    "pdf"
+   ]
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"resumen\",\"plantilla\":{\"basePdf\":{\"width\":210,\"height\":297,\"padding\":[12,15,12,15]},\"schem… (6647)",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "nombre": "resumen",
+   "titulo": "Resumen",
+   "extension": "pdfme",
+   "bytes": 6622,
+   "ejemplo": {
+    "documento": "RS-2026-0014",
+    "fecha": "2026-10-12",
+    "cliente": {
+     "nombre": "Multiforte SL",
+     "nif": "B00000000",
+     "direccion": "C/ Ejemplo 1, Madrid"
+    },
+    "periodo": {
+     "desde": "2026-08-19",
+     "hasta": "2026-10-12"
+    },
+    "lineas": [
+     {
+      "dia": "2026-08-21",
+      "concepto": "Revisión de facturas duplicadas",
+      "horas": 1.5,
+      "importe": 60
+     },
+     {
+      "dia": "2026-09-03",
+      "concepto": "Informe mensual de ventas",
+      "horas": 3,
+      "importe": 120
+     },
+     {
+      "dia": "2026-10-10",
+      "concepto": "Soporte a usuarios",
+      "horas": 2.25,
+      "importe": 90
+     }
+    ],
+    "horas": 6.75,
+    "total": 270,
+    "notas": "Importes sin IVA."
+   },
+   "creada": "<ahora>",
+   "actualizada": "<ahora>",
+   "grupo": "",
+   "origen": {
+    "conexion": "",
+    "parametros": [],
+    "consultas": []
+   },
+   "formatos": [
+    "pdf"
+   ]
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "PUT /api/admin/plantillas/resumen",
+  "con": "{\"titulo\":\"Resumen de servicios\",\"grupo\":\"Partes\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "nombre": "resumen",
+   "titulo": "Resumen de servicios",
+   "extension": "pdfme",
+   "bytes": 6622,
+   "ejemplo": {
+    "documento": "RS-2026-0014",
+    "fecha": "2026-10-12",
+    "cliente": {
+     "nombre": "Multiforte SL",
+     "nif": "B00000000",
+     "direccion": "C/ Ejemplo 1, Madrid"
+    },
+    "periodo": {
+     "desde": "2026-08-19",
+     "hasta": "2026-10-12"
+    },
+    "lineas": [
+     {
+      "dia": "2026-08-21",
+      "concepto": "Revisión de facturas duplicadas",
+      "horas": 1.5,
+      "importe": 60
+     },
+     {
+      "dia": "2026-09-03",
+      "concepto": "Informe mensual de ventas",
+      "horas": 3,
+      "importe": 120
+     },
+     {
+      "dia": "2026-10-10",
+      "concepto": "Soporte a usuarios",
+      "horas": 2.25,
+      "importe": 90
+     }
+    ],
+    "horas": 6.75,
+    "total": 270,
+    "notas": "Importes sin IVA."
+   },
+   "creada": "<ahora>",
+   "actualizada": "<ahora>",
+   "grupo": "partes",
+   "origen": {
+    "conexion": "",
+    "parametros": [],
+    "consultas": []
+   },
+   "formatos": [
+    "pdf"
+   ]
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "PUT /api/admin/plantillas/no-existe",
+  "con": "{\"titulo\":\"x\"}",
+  "estado": 404,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No existe esa plantilla."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"completa\",\"plantilla\":\"{\\\"basePdf\\\":{\\\"width\\\":210,\\\"height\\\":297,\\\"padding\\\":[12,15,12,1… (6891)",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "nombre": "completa",
+   "titulo": "completa",
+   "extension": "pdfme",
+   "bytes": 5394,
+   "ejemplo": {
+    "documento": "RS-2026-0014",
+    "fecha": "2026-10-12",
+    "cliente": "{1+1} y {hoy()} <b>& Cía</b>",
+    "periodo": {
+     "desde": "2026-08-19",
+     "hasta": "2026-10-12"
+    },
+    "lineas": [
+     {
+      "dia": "2026-08-21",
+      "concepto": "{1+1}",
+      "horas": 1.5,
+      "importe": 60
+     },
+     {
+      "dia": "2026-09-03",
+      "concepto": "Informe mensual de ventas",
+      "horas": 3,
+      "importe": 120
+     },
+     {
+      "dia": "2026-10-10",
+      "concepto": "Soporte a usuarios",
+      "horas": 2.25,
+      "importe": 90
+     }
+    ],
+    "horas": 6.75,
+    "total": 1234.5,
+    "notas": "Importes sin IVA.",
+    "creada": "<ahora>",
+    "rara": "mañana",
+    "vacia": "",
+    "mandado": "Otro {x}"
+   },
+   "creada": "<ahora>",
+   "actualizada": "<ahora>",
+   "grupo": "partes",
+   "origen": {
+    "conexion": "",
+    "parametros": [],
+    "consultas": []
+   },
+   "formatos": [
+    "pdf"
+   ]
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/plantillas/completa/diseno",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "basePdf": {
+    "width": 210,
+    "height": 297,
+    "padding": [
+     12,
+     15,
+     12,
+     15
+    ]
+   },
+   "schemas": [
+    [
+     {
+      "name": "ayudas",
+      "type": "text",
+      "content": "{enEuros(total)} · {enEuros(total, 0)} · {conDecimales(horas)} · {conDecimales(horas, 1)} · {enEuros(nada)}",
+      "position": {
+       "x": 15,
+       "y": 15
+      },
+      "width": 180,
+      "height": 8,
+      "rotate": 0,
+      "alignment": "left",
+      "verticalAlignment": "top",
+      "fontSize": 18,
+      "textFormat": "plain",
+      "overflow": "visible",
+      "fontVariantFallback": "synthetic",
+      "lineHeight": 1.2,
+      "characterSpacing": 0,
+      "fontColor": "#ffffff",
+      "backgroundColor": "",
+      "borderColor": "#000000",
+      "borderWidth": {
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "left": 0
+      },
+      "padding": {
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "left": 0
+      },
+      "opacity": 1,
+      "strikethrough": false,
+      "underline": false,
+      "readOnly": true
+     },
+     {
+      "name": "fechas",
+      "type": "text",
+      "content": "{comoFecha(fecha)} · {comoFecha(fecha, 'larga')} · {comoFecha(creada, 'hora')} · {comoFecha(rara)}",
+      "position": {
+       "x": 15,
+       "y": 25
+      },
+      "width": 180,
+      "height": 8,
+      "rotate": 0,
+      "alignment": "left",
+      "verticalAlignment": "top",
+      "fontSize": 18,
+      "textFormat": "plain",
+      "overflow": "visible",
+      "fontVariantFallback": "synthetic",
+      "lineHeight": 1.2,
+      "characterSpacing": 0,
+      "fontColor": "#ffffff",
+      "backgroundColor": "",
+      "borderColor": "#000000",
+      "borderWidth": {
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "left": 0
+      },
+      "padding": {
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "left": 0
+      },
+      "opacity": 1,
+      "strikethrough": false,
+      "underline": false,
+      "readOnly": true
+     },
+     {
+      "name": "cuentas",
+      "type": "text",
+      "content": "{lineas.length} · {horas * 40} · {total > 100 ? 'Mucho' : 'Poco'} · {siVacio(vacia, 'Sin notas')} · {no.existe}",
+      "position": {
+       "x": 15,
+       "y": 35
+      },
+      "width": 180,
+      "height": 8,
+      "rotate": 0,
+      "alignment": "left",
+      "verticalAlignment": "top",
+      "fontSize": 18,
+      "textFormat": "plain",
+      "overflow": "visible",
+      "fontVariantFallback": "synthetic",
+      "lineHeight": 1.2,
+      "characterSpacing": 0,
+      "fontColor": "#ffffff",
+      "backgroundColor": "",
+      "borderColor": "#000000",
+      "borderWidth": {
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "left": 0
+      },
+      "padding": {
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "left": 0
+      },
+      "opacity": 1,
+      "strikethrough": false,
+      "underline": false,
+      "readOnly": true
+     },
+     {
+      "name": "literal",
+      "type": "text",
+      "content": "Cliente: {cliente}",
+      "position": {
+       "x": 15,
+       "y": 45
+      },
+      "width": 180,
+      "height": 8,
+      "rotate": 0,
+      "alignment": "left",
+      "verticalAlignment": "top",
+      "fontSize": 18,
+      "textFormat": "plain",
+      "overflow": "visible",
+      "fontVariantFallback": "synthetic",
+      "lineHeight": 1.2,
+      "characterSpacing": 0,
+      "fontColor": "#ffffff",
+      "backgroundColor": "",
+      "borderColor": "#000000",
+      "borderWidth": {
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "left": 0
+      },
+      "padding": {
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "left": 0
+      },
+      "opacity": 1,
+      "strikethrough": false,
+      "underline": false,
+      "readOnly": true
+     },
+     {
+      "name": "editable",
+      "type": "text",
+      "content": "Escrito para {cliente}",
+      "position": {
+       "x": 15,
+       "y": 55
+      },
+      "width": 180,
+      "height": 8,
+      "rotate": 0,
+      "alignment": "left",
+      "verticalAlignment": "top",
+      "fontSize": 18,
+      "textFormat": "plain",
+      "overflow": "visible",
+      "fontVariantFallback": "synthetic",
+      "lineHeight": 1.2,
+      "characterSpacing": 0,
+      "fontColor": "#ffffff",
+      "backgroundColor": "",
+      "borderColor": "#000000",
+      "borderWidth": {
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "left": 0
+      },
+      "padding": {
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "left": 0
+      },
+      "opacity": 1,
+      "strikethrough": false,
+      "underline": false,
+      "readOnly": false
+     },
+     {
+      "name": "mandado",
+      "type": "text",
+      "content": "No se ve",
+      "position": {
+       "x": 15,
+       "y": 65
+      },
+      "width": 180,
+      "height": 8,
+      "rotate": 0,
+      "alignment": "left",
+      "verticalAlignment": "top",
+      "fontSize": 18,
+      "textFormat": "plain",
+      "overflow": "visible",
+      "fontVariantFallback": "synthetic",
+      "lineHeight": 1.2,
+      "characterSpacing": 0,
+      "fontColor": "#ffffff",
+      "backgroundColor": "",
+      "borderColor": "#000000",
+      "borderWidth": {
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "left": 0
+      },
+      "padding": {
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "left": 0
+      },
+      "opacity": 1,
+      "strikethrough": false,
+      "underline": false,
+      "readOnly": false
+     },
+     {
+      "name": "foto",
+      "type": "image",
+      "content": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+      "position": {
+       "x": 150,
+       "y": 65
+      },
+      "width": 20,
+      "height": 20,
+      "readOnly": false
+     },
+     {
+      "name": "lineas",
+      "type": "table",
+      "position": {
+       "x": 15,
+       "y": 90
+      },
+      "width": 180,
+      "height": 60,
+      "content": "[[\"{comoFecha(dia)}\",\"{concepto}\",\"{conDecimales(horas)}\",\"{enEuros(importe)}\"]]",
+      "showHead": true,
+      "repeatHead": false,
+      "head": [
+       "Día",
+       "Concepto",
+       "Horas",
+       "Importe"
+      ],
+      "headWidthPercentages": [
+       18,
+       52,
+       12,
+       18
+      ],
+      "tableStyles": {
+       "borderColor": "#e3e6ea",
+       "borderWidth": 0.2
+      },
+      "headStyles": {
+       "alignment": "left",
+       "verticalAlignment": "middle",
+       "fontSize": 9.5,
+       "lineHeight": 1,
+       "characterSpacing": 0,
+       "fontColor": "#ffffff",
+       "backgroundColor": "#0f1b2d",
+       "borderColor": "#0f1b2d",
+       "borderWidth": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "padding": {
+        "top": 2.5,
+        "right": 3,
+        "bottom": 2.5,
+        "left": 3
+       }
+      },
+      "bodyStyles": {
+       "alignment": "left",
+       "verticalAlignment": "middle",
+       "fontSize": 9.5,
+       "lineHeight": 1,
+       "characterSpacing": 0,
+       "fontColor": "#1e2329",
+       "backgroundColor": "",
+       "borderColor": "#e3e6ea",
+       "borderWidth": {
+        "top": 0.1,
+        "right": 0.1,
+        "bottom": 0.1,
+        "left": 0.1
+       },
+       "padding": {
+        "top": 2.5,
+        "right": 3,
+        "bottom": 2.5,
+        "left": 3
+       },
+       "alternateBackgroundColor": "#f3f5f7"
+      },
+      "columnStyles": {
+       "alignment": {
+        "2": "right",
+        "3": "right"
+       }
+      },
+      "readOnly": true
+     },
+     {
+      "name": "debajo",
+      "type": "text",
+      "content": "Debajo de la tabla",
+      "position": {
+       "x": 15,
+       "y": 110
+      },
+      "width": 180,
+      "height": 8,
+      "rotate": 0,
+      "alignment": "left",
+      "verticalAlignment": "top",
+      "fontSize": 18,
+      "textFormat": "plain",
+      "overflow": "visible",
+      "fontVariantFallback": "synthetic",
+      "lineHeight": 1.2,
+      "characterSpacing": 0,
+      "fontColor": "#ffffff",
+      "backgroundColor": "",
+      "borderColor": "#000000",
+      "borderWidth": {
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "left": 0
+      },
+      "padding": {
+       "top": 0,
+       "right": 0,
+       "bottom": 0,
+       "left": 0
+      },
+      "opacity": 1,
+      "strikethrough": false,
+      "underline": false,
+      "readOnly": true
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/plantillas/completa/fichero",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "attachment; filename*=UTF-8''completa.json",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "nombre": "completa",
+   "titulo": "completa",
+   "grupo": "partes",
+   "origen": {
+    "conexion": "",
+    "parametros": [],
+    "consultas": []
+   },
+   "ejemplo": {
+    "documento": "RS-2026-0014",
+    "fecha": "2026-10-12",
+    "cliente": "{1+1} y {hoy()} <b>& Cía</b>",
+    "periodo": {
+     "desde": "2026-08-19",
+     "hasta": "2026-10-12"
+    },
+    "lineas": [
+     {
+      "dia": "2026-08-21",
+      "concepto": "{1+1}",
+      "horas": 1.5,
+      "importe": 60
+     },
+     {
+      "dia": "2026-09-03",
+      "concepto": "Informe mensual de ventas",
+      "horas": 3,
+      "importe": 120
+     },
+     {
+      "dia": "2026-10-10",
+      "concepto": "Soporte a usuarios",
+      "horas": 2.25,
+      "importe": 90
+     }
+    ],
+    "horas": 6.75,
+    "total": 1234.5,
+    "notas": "Importes sin IVA.",
+    "creada": "<ahora>",
+    "rara": "mañana",
+    "vacia": "",
+    "mandado": "Otro {x}"
+   },
+   "plantilla": {
+    "basePdf": {
+     "width": 210,
+     "height": 297,
+     "padding": [
+      12,
+      15,
+      12,
+      15
+     ]
+    },
+    "schemas": [
+     [
+      {
+       "name": "ayudas",
+       "type": "text",
+       "content": "{enEuros(total)} · {enEuros(total, 0)} · {conDecimales(horas)} · {conDecimales(horas, 1)} · {enEuros(nada)}",
+       "position": {
+        "x": 15,
+        "y": 15
+       },
+       "width": 180,
+       "height": 8,
+       "rotate": 0,
+       "alignment": "left",
+       "verticalAlignment": "top",
+       "fontSize": 18,
+       "textFormat": "plain",
+       "overflow": "visible",
+       "fontVariantFallback": "synthetic",
+       "lineHeight": 1.2,
+       "characterSpacing": 0,
+       "fontColor": "#ffffff",
+       "backgroundColor": "",
+       "borderColor": "#000000",
+       "borderWidth": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "opacity": 1,
+       "strikethrough": false,
+       "underline": false,
+       "readOnly": true
+      },
+      {
+       "name": "fechas",
+       "type": "text",
+       "content": "{comoFecha(fecha)} · {comoFecha(fecha, 'larga')} · {comoFecha(creada, 'hora')} · {comoFecha(rara)}",
+       "position": {
+        "x": 15,
+        "y": 25
+       },
+       "width": 180,
+       "height": 8,
+       "rotate": 0,
+       "alignment": "left",
+       "verticalAlignment": "top",
+       "fontSize": 18,
+       "textFormat": "plain",
+       "overflow": "visible",
+       "fontVariantFallback": "synthetic",
+       "lineHeight": 1.2,
+       "characterSpacing": 0,
+       "fontColor": "#ffffff",
+       "backgroundColor": "",
+       "borderColor": "#000000",
+       "borderWidth": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "opacity": 1,
+       "strikethrough": false,
+       "underline": false,
+       "readOnly": true
+      },
+      {
+       "name": "cuentas",
+       "type": "text",
+       "content": "{lineas.length} · {horas * 40} · {total > 100 ? 'Mucho' : 'Poco'} · {siVacio(vacia, 'Sin notas')} · {no.existe}",
+       "position": {
+        "x": 15,
+        "y": 35
+       },
+       "width": 180,
+       "height": 8,
+       "rotate": 0,
+       "alignment": "left",
+       "verticalAlignment": "top",
+       "fontSize": 18,
+       "textFormat": "plain",
+       "overflow": "visible",
+       "fontVariantFallback": "synthetic",
+       "lineHeight": 1.2,
+       "characterSpacing": 0,
+       "fontColor": "#ffffff",
+       "backgroundColor": "",
+       "borderColor": "#000000",
+       "borderWidth": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "opacity": 1,
+       "strikethrough": false,
+       "underline": false,
+       "readOnly": true
+      },
+      {
+       "name": "literal",
+       "type": "text",
+       "content": "Cliente: {cliente}",
+       "position": {
+        "x": 15,
+        "y": 45
+       },
+       "width": 180,
+       "height": 8,
+       "rotate": 0,
+       "alignment": "left",
+       "verticalAlignment": "top",
+       "fontSize": 18,
+       "textFormat": "plain",
+       "overflow": "visible",
+       "fontVariantFallback": "synthetic",
+       "lineHeight": 1.2,
+       "characterSpacing": 0,
+       "fontColor": "#ffffff",
+       "backgroundColor": "",
+       "borderColor": "#000000",
+       "borderWidth": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "opacity": 1,
+       "strikethrough": false,
+       "underline": false,
+       "readOnly": true
+      },
+      {
+       "name": "editable",
+       "type": "text",
+       "content": "Escrito para {cliente}",
+       "position": {
+        "x": 15,
+        "y": 55
+       },
+       "width": 180,
+       "height": 8,
+       "rotate": 0,
+       "alignment": "left",
+       "verticalAlignment": "top",
+       "fontSize": 18,
+       "textFormat": "plain",
+       "overflow": "visible",
+       "fontVariantFallback": "synthetic",
+       "lineHeight": 1.2,
+       "characterSpacing": 0,
+       "fontColor": "#ffffff",
+       "backgroundColor": "",
+       "borderColor": "#000000",
+       "borderWidth": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "opacity": 1,
+       "strikethrough": false,
+       "underline": false,
+       "readOnly": false
+      },
+      {
+       "name": "mandado",
+       "type": "text",
+       "content": "No se ve",
+       "position": {
+        "x": 15,
+        "y": 65
+       },
+       "width": 180,
+       "height": 8,
+       "rotate": 0,
+       "alignment": "left",
+       "verticalAlignment": "top",
+       "fontSize": 18,
+       "textFormat": "plain",
+       "overflow": "visible",
+       "fontVariantFallback": "synthetic",
+       "lineHeight": 1.2,
+       "characterSpacing": 0,
+       "fontColor": "#ffffff",
+       "backgroundColor": "",
+       "borderColor": "#000000",
+       "borderWidth": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "opacity": 1,
+       "strikethrough": false,
+       "underline": false,
+       "readOnly": false
+      },
+      {
+       "name": "foto",
+       "type": "image",
+       "content": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+       "position": {
+        "x": 150,
+        "y": 65
+       },
+       "width": 20,
+       "height": 20,
+       "readOnly": false
+      },
+      {
+       "name": "lineas",
+       "type": "table",
+       "position": {
+        "x": 15,
+        "y": 90
+       },
+       "width": 180,
+       "height": 60,
+       "content": "[[\"{comoFecha(dia)}\",\"{concepto}\",\"{conDecimales(horas)}\",\"{enEuros(importe)}\"]]",
+       "showHead": true,
+       "repeatHead": false,
+       "head": [
+        "Día",
+        "Concepto",
+        "Horas",
+        "Importe"
+       ],
+       "headWidthPercentages": [
+        18,
+        52,
+        12,
+        18
+       ],
+       "tableStyles": {
+        "borderColor": "#e3e6ea",
+        "borderWidth": 0.2
+       },
+       "headStyles": {
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "fontSize": 9.5,
+        "lineHeight": 1,
+        "characterSpacing": 0,
+        "fontColor": "#ffffff",
+        "backgroundColor": "#0f1b2d",
+        "borderColor": "#0f1b2d",
+        "borderWidth": {
+         "top": 0,
+         "right": 0,
+         "bottom": 0,
+         "left": 0
+        },
+        "padding": {
+         "top": 2.5,
+         "right": 3,
+         "bottom": 2.5,
+         "left": 3
+        }
+       },
+       "bodyStyles": {
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "fontSize": 9.5,
+        "lineHeight": 1,
+        "characterSpacing": 0,
+        "fontColor": "#1e2329",
+        "backgroundColor": "",
+        "borderColor": "#e3e6ea",
+        "borderWidth": {
+         "top": 0.1,
+         "right": 0.1,
+         "bottom": 0.1,
+         "left": 0.1
+        },
+        "padding": {
+         "top": 2.5,
+         "right": 3,
+         "bottom": 2.5,
+         "left": 3
+        },
+        "alternateBackgroundColor": "#f3f5f7"
+       },
+       "columnStyles": {
+        "alignment": {
+         "2": "right",
+         "3": "right"
+        }
+       },
+       "readOnly": true
+      },
+      {
+       "name": "debajo",
+       "type": "text",
+       "content": "Debajo de la tabla",
+       "position": {
+        "x": 15,
+        "y": 110
+       },
+       "width": 180,
+       "height": 8,
+       "rotate": 0,
+       "alignment": "left",
+       "verticalAlignment": "top",
+       "fontSize": 18,
+       "textFormat": "plain",
+       "overflow": "visible",
+       "fontVariantFallback": "synthetic",
+       "lineHeight": 1.2,
+       "characterSpacing": 0,
+       "fontColor": "#ffffff",
+       "backgroundColor": "",
+       "borderColor": "#000000",
+       "borderWidth": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "opacity": 1,
+       "strikethrough": false,
+       "underline": false,
+       "readOnly": true
+      }
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/plantillas/no-existe/diseno",
+  "estado": 404,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No existe esa plantilla."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/plantillas/no-existe/fichero",
+  "estado": 404,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No existe esa plantilla."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/plantillas",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "nombre": "completa",
+    "titulo": "completa",
+    "extension": "pdfme",
+    "bytes": 5394,
+    "ejemplo": {
+     "documento": "RS-2026-0014",
+     "fecha": "2026-10-12",
+     "cliente": "{1+1} y {hoy()} <b>& Cía</b>",
+     "periodo": {
+      "desde": "2026-08-19",
+      "hasta": "2026-10-12"
+     },
+     "lineas": [
+      {
+       "dia": "2026-08-21",
+       "concepto": "{1+1}",
+       "horas": 1.5,
+       "importe": 60
+      },
+      {
+       "dia": "2026-09-03",
+       "concepto": "Informe mensual de ventas",
+       "horas": 3,
+       "importe": 120
+      },
+      {
+       "dia": "2026-10-10",
+       "concepto": "Soporte a usuarios",
+       "horas": 2.25,
+       "importe": 90
+      }
+     ],
+     "horas": 6.75,
+     "total": 1234.5,
+     "notas": "Importes sin IVA.",
+     "creada": "<ahora>",
+     "rara": "mañana",
+     "vacia": "",
+     "mandado": "Otro {x}"
+    },
+    "creada": "<ahora>",
+    "actualizada": "<ahora>",
+    "grupo": "partes",
+    "origen": {
+     "conexion": "",
+     "parametros": [],
+     "consultas": []
+    },
+    "formatos": [
+     "pdf"
+    ]
+   },
+   {
+    "nombre": "resumen",
+    "titulo": "Resumen de servicios",
+    "extension": "pdfme",
+    "bytes": 6622,
+    "ejemplo": {
+     "documento": "RS-2026-0014",
+     "fecha": "2026-10-12",
+     "cliente": {
+      "nombre": "Multiforte SL",
+      "nif": "B00000000",
+      "direccion": "C/ Ejemplo 1, Madrid"
+     },
+     "periodo": {
+      "desde": "2026-08-19",
+      "hasta": "2026-10-12"
+     },
+     "lineas": [
+      {
+       "dia": "2026-08-21",
+       "concepto": "Revisión de facturas duplicadas",
+       "horas": 1.5,
+       "importe": 60
+      },
+      {
+       "dia": "2026-09-03",
+       "concepto": "Informe mensual de ventas",
+       "horas": 3,
+       "importe": 120
+      },
+      {
+       "dia": "2026-10-10",
+       "concepto": "Soporte a usuarios",
+       "horas": 2.25,
+       "importe": 90
+      }
+     ],
+     "horas": 6.75,
+     "total": 270,
+     "notas": "Importes sin IVA."
+    },
+    "creada": "<ahora>",
+    "actualizada": "<ahora>",
+    "grupo": "partes",
+    "origen": {
+     "conexion": "",
+     "parametros": [],
+     "consultas": []
+    },
+    "formatos": [
+     "pdf"
+    ]
+   },
+   {
+    "nombre": "ejemplo",
+    "titulo": "Ejemplo: resumen de servicios",
+    "extension": "pdfme",
+    "bytes": 6622,
+    "ejemplo": {
+     "documento": "RS-2026-0014",
+     "fecha": "2026-10-12",
+     "cliente": {
+      "nombre": "Multiforte SL",
+      "nif": "B00000000",
+      "direccion": "C/ Ejemplo 1, Madrid"
+     },
+     "periodo": {
+      "desde": "2026-08-19",
+      "hasta": "2026-10-12"
+     },
+     "lineas": [
+      {
+       "dia": "2026-08-21",
+       "concepto": "Revisión de facturas duplicadas",
+       "horas": 1.5,
+       "importe": 60
+      },
+      {
+       "dia": "2026-09-03",
+       "concepto": "Informe mensual de ventas",
+       "horas": 3,
+       "importe": 120
+      },
+      {
+       "dia": "2026-10-10",
+       "concepto": "Soporte a usuarios",
+       "horas": 2.25,
+       "importe": 90
+      }
+     ],
+     "horas": 6.75,
+     "total": 270,
+     "notas": "Importes sin IVA."
+    },
+    "creada": "<ahora>",
+    "actualizada": "<ahora>",
+    "grupo": "",
+    "origen": {
+     "conexion": "",
+     "parametros": [],
+     "consultas": []
+    },
+    "formatos": [
+     "pdf"
+    ]
+   }
+  ]
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/llaves",
+  "con": "{}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Nombre de app: minúsculas, números, punto o guion (como su ruta: soporte, tareas…)."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/llaves",
+  "con": "{\"app\":\"Soporte!\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Nombre de app: minúsculas, números, punto o guion (como su ruta: soporte, tareas…)."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/llaves",
+  "con": "{\"app\":\"-x\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Nombre de app: minúsculas, números, punto o guion (como su ruta: soporte, tareas…)."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/llaves",
+  "con": "{\"app\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Nombre de app: minúsculas, números, punto o guion (como su ruta: soporte, tareas…)."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/llaves",
+  "con": "{\"app\":\"soporte\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "llave": "<llave>"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/llaves",
+  "con": "{\"app\":\"erp\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "llave": "<llave>"
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /api/plantillas",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Falta la llave (Authorization: Bearer rs_…)."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "POST /api/plantillas",
+  "con": "{\"nombre\":\"x\"}",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Falta la llave (Authorization: Bearer rs_…)."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"resumen\"}",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Falta la llave (Authorization: Bearer rs_…)."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /api/plantillas",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Llave no válida o revocada."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "POST /api/plantillas",
+  "con": "{\"nombre\":\"x\"}",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Llave no válida o revocada."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"resumen\"}",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Llave no válida o revocada."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /api/plantillas",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Falta la llave (Authorization: Bearer rs_…)."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "POST /api/plantillas",
+  "con": "{\"nombre\":\"x\"}",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Falta la llave (Authorization: Bearer rs_…)."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"resumen\"}",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Falta la llave (Authorization: Bearer rs_…)."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "POST /api/generar",
+  "con": "\"a=1\"",
+  "estado": 415,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Solo JSON."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "POST /api/generar",
+  "con": "\"{mal\"",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "El JSON no se entiende."
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "GET /api/plantillas",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "nombre": "completa",
+    "titulo": "completa",
+    "grupo": "partes",
+    "formatos": [
+     "pdf"
+    ],
+    "parametros": []
+   },
+   {
+    "nombre": "resumen",
+    "titulo": "Resumen de servicios",
+    "grupo": "partes",
+    "formatos": [
+     "pdf"
+    ],
+    "parametros": []
+   },
+   {
+    "nombre": "ejemplo",
+    "titulo": "Ejemplo: resumen de servicios",
+    "grupo": "",
+    "formatos": [
+     "pdf"
+    ],
+    "parametros": []
+   }
+  ]
+ },
+ {
+  "quien": "soporte",
+  "pide": "GET /api/plantillas?grupo=PARTES",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "nombre": "completa",
+    "titulo": "completa",
+    "grupo": "partes",
+    "formatos": [
+     "pdf"
+    ],
+    "parametros": []
+   },
+   {
+    "nombre": "resumen",
+    "titulo": "Resumen de servicios",
+    "grupo": "partes",
+    "formatos": [
+     "pdf"
+    ],
+    "parametros": []
+   }
+  ]
+ },
+ {
+  "quien": "soporte",
+  "pide": "GET /api/plantillas?grupo=otro",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": []
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/plantillas",
+  "con": "{}",
+  "estado": 403,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Con su llave, una app solo instala plantillas que empiezan por su nombre (soporte-…)."
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/plantillas",
+  "con": "{\"nombre\":\"resumen\",\"titulo\":\"Parte\",\"grupo\":\"parte\",\"plantilla\":{\"basePdf\":{\"width\":210,\"height\":29… (7219)",
+  "estado": 403,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Con su llave, una app solo instala plantillas que empiezan por su nombre (soporte-…)."
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/plantillas",
+  "con": "{\"nombre\":\"soportes-x\",\"titulo\":\"Parte\",\"grupo\":\"parte\",\"plantilla\":{\"basePdf\":{\"width\":210,\"height\"… (7205)",
+  "estado": 403,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Con su llave, una app solo instala plantillas que empiezan por su nombre (soporte-…)."
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/plantillas",
+  "con": "{\"nombre\":\"soporte-parte\",\"titulo\":\"Parte\",\"grupo\":\"parte\",\"ejemplo\":{\"documento\":\"RS-2026-0014\",\"fe… (581)",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Falta la plantilla."
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/plantillas",
+  "con": "{\"nombre\":\"soporte-parte\",\"titulo\":\"Parte\",\"grupo\":\"parte\",\"plantilla\":{\"schemas\":\"no\"},\"ejemplo\":{\"… (610)",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Eso no es una plantilla de Report Server."
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/plantillas",
+  "con": "{\"nombre\":\"soporte-parte\",\"titulo\":\"Parte\",\"grupo\":\"parte\",\"plantilla\":{\"basePdf\":{\"width\":210,\"heig… (7280)",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "nombre": "soporte-parte",
+   "estado": "instalada"
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/plantillas",
+  "con": "{\"nombre\":\"soporte-parte\",\"titulo\":\"Parte\",\"grupo\":\"parte\",\"plantilla\":{\"basePdf\":{\"width\":210,\"heig… (7208)",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "nombre": "soporte-parte",
+   "estado": "ya estaba"
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/plantillas",
+  "con": "{\"nombre\":\"soporte-parte\",\"titulo\":\"Otro\",\"grupo\":\"parte\",\"plantilla\":{\"basePdf\":{\"width\":210,\"heigh… (7224)",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "nombre": "soporte-parte",
+   "estado": "sustituida"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/plantillas/soporte-parte/fichero",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "attachment; filename*=UTF-8''soporte-parte.json",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "nombre": "soporte-parte",
+   "titulo": "Otro",
+   "grupo": "parte",
+   "origen": {
+    "conexion": "",
+    "parametros": [],
+    "consultas": []
+   },
+   "ejemplo": {
+    "documento": "RS-2026-0014",
+    "fecha": "2026-10-12",
+    "cliente": {
+     "nombre": "Multiforte SL",
+     "nif": "B00000000",
+     "direccion": "C/ Ejemplo 1, Madrid"
+    },
+    "periodo": {
+     "desde": "2026-08-19",
+     "hasta": "2026-10-12"
+    },
+    "lineas": [
+     {
+      "dia": "2026-08-21",
+      "concepto": "Revisión de facturas duplicadas",
+      "horas": 1.5,
+      "importe": 60
+     },
+     {
+      "dia": "2026-09-03",
+      "concepto": "Informe mensual de ventas",
+      "horas": 3,
+      "importe": 120
+     },
+     {
+      "dia": "2026-10-10",
+      "concepto": "Soporte a usuarios",
+      "horas": 2.25,
+      "importe": 90
+     }
+    ],
+    "horas": 6.75,
+    "total": 270,
+    "notas": "Importes sin IVA."
+   },
+   "plantilla": {
+    "basePdf": {
+     "width": 210,
+     "height": 297,
+     "padding": [
+      12,
+      15,
+      12,
+      15
+     ]
+    },
+    "schemas": [
+     [
+      {
+       "name": "cabecera",
+       "type": "rectangle",
+       "position": {
+        "x": 15,
+        "y": 12
+       },
+       "width": 180,
+       "height": 24,
+       "rotate": 0,
+       "opacity": 1,
+       "borderWidth": 0,
+       "borderColor": "#0f1b2d",
+       "color": "#0f1b2d",
+       "readOnly": true,
+       "radius": 2
+      },
+      {
+       "name": "marca",
+       "type": "text",
+       "content": "ARCE DATA LAB",
+       "position": {
+        "x": 22,
+        "y": 17
+       },
+       "width": 120,
+       "height": 9,
+       "rotate": 0,
+       "alignment": "left",
+       "verticalAlignment": "top",
+       "fontSize": 18,
+       "textFormat": "plain",
+       "overflow": "visible",
+       "fontVariantFallback": "synthetic",
+       "lineHeight": 1.2,
+       "characterSpacing": 0,
+       "fontColor": "#ffffff",
+       "backgroundColor": "",
+       "borderColor": "#000000",
+       "borderWidth": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "opacity": 1,
+       "strikethrough": false,
+       "underline": false,
+       "readOnly": true
+      },
+      {
+       "name": "lema",
+       "type": "text",
+       "content": "DATOS, AUTOMATIZACIÓN Y WEB",
+       "position": {
+        "x": 22,
+        "y": 26
+       },
+       "width": 120,
+       "height": 5,
+       "rotate": 0,
+       "alignment": "left",
+       "verticalAlignment": "top",
+       "fontSize": 7.5,
+       "textFormat": "plain",
+       "overflow": "visible",
+       "fontVariantFallback": "synthetic",
+       "lineHeight": 1.2,
+       "characterSpacing": 0.6,
+       "fontColor": "#9db6ff",
+       "backgroundColor": "",
+       "borderColor": "#000000",
+       "borderWidth": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "opacity": 1,
+       "strikethrough": false,
+       "underline": false,
+       "readOnly": true
+      },
+      {
+       "name": "titulo",
+       "type": "text",
+       "content": "Resumen de servicios",
+       "position": {
+        "x": 15,
+        "y": 44
+       },
+       "width": 180,
+       "height": 10,
+       "rotate": 0,
+       "alignment": "left",
+       "verticalAlignment": "top",
+       "fontSize": 18,
+       "textFormat": "plain",
+       "overflow": "visible",
+       "fontVariantFallback": "synthetic",
+       "lineHeight": 1.2,
+       "characterSpacing": 0,
+       "fontColor": "#1e2329",
+       "backgroundColor": "",
+       "borderColor": "#000000",
+       "borderWidth": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "opacity": 1,
+       "strikethrough": false,
+       "underline": false,
+       "readOnly": true
+      },
+      {
+       "name": "linea-documento",
+       "type": "text",
+       "content": "Documento: {documento}   ·   Fecha: {comoFecha(fecha)}",
+       "position": {
+        "x": 15,
+        "y": 56
+       },
+       "width": 180,
+       "height": 6,
+       "rotate": 0,
+       "alignment": "left",
+       "verticalAlignment": "top",
+       "fontSize": 10,
+       "textFormat": "plain",
+       "overflow": "visible",
+       "fontVariantFallback": "synthetic",
+       "lineHeight": 1.2,
+       "characterSpacing": 0,
+       "fontColor": "#1e2329",
+       "backgroundColor": "",
+       "borderColor": "#000000",
+       "borderWidth": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "opacity": 1,
+       "strikethrough": false,
+       "underline": false,
+       "readOnly": true
+      },
+      {
+       "name": "bloque-cliente",
+       "type": "text",
+       "content": "Cliente: {cliente.nombre} ({cliente.nif})\n{cliente.direccion}",
+       "position": {
+        "x": 15,
+        "y": 63
+       },
+       "width": 180,
+       "height": 11,
+       "rotate": 0,
+       "alignment": "left",
+       "verticalAlignment": "top",
+       "fontSize": 10,
+       "textFormat": "plain",
+       "overflow": "visible",
+       "fontVariantFallback": "synthetic",
+       "lineHeight": 1.2,
+       "characterSpacing": 0,
+       "fontColor": "#1e2329",
+       "backgroundColor": "",
+       "borderColor": "#000000",
+       "borderWidth": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "opacity": 1,
+       "strikethrough": false,
+       "underline": false,
+       "readOnly": true
+      },
+      {
+       "name": "linea-periodo",
+       "type": "text",
+       "content": "Periodo: del {comoFecha(periodo.desde)} al {comoFecha(periodo.hasta)}",
+       "position": {
+        "x": 15,
+        "y": 75
+       },
+       "width": 180,
+       "height": 6,
+       "rotate": 0,
+       "alignment": "left",
+       "verticalAlignment": "top",
+       "fontSize": 10,
+       "textFormat": "plain",
+       "overflow": "visible",
+       "fontVariantFallback": "synthetic",
+       "lineHeight": 1.2,
+       "characterSpacing": 0,
+       "fontColor": "#1e2329",
+       "backgroundColor": "",
+       "borderColor": "#000000",
+       "borderWidth": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "opacity": 1,
+       "strikethrough": false,
+       "underline": false,
+       "readOnly": true
+      },
+      {
+       "name": "lineas",
+       "type": "table",
+       "position": {
+        "x": 15,
+        "y": 84
+       },
+       "width": 180,
+       "height": 30,
+       "content": "[[\"{comoFecha(dia)}\",\"{concepto}\",\"{conDecimales(horas)}\",\"{enEuros(importe)}\"]]",
+       "showHead": true,
+       "repeatHead": false,
+       "head": [
+        "Día",
+        "Concepto",
+        "Horas",
+        "Importe"
+       ],
+       "headWidthPercentages": [
+        18,
+        52,
+        12,
+        18
+       ],
+       "tableStyles": {
+        "borderColor": "#e3e6ea",
+        "borderWidth": 0.2
+       },
+       "headStyles": {
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "fontSize": 9.5,
+        "lineHeight": 1,
+        "characterSpacing": 0,
+        "fontColor": "#ffffff",
+        "backgroundColor": "#0f1b2d",
+        "borderColor": "#0f1b2d",
+        "borderWidth": {
+         "top": 0,
+         "right": 0,
+         "bottom": 0,
+         "left": 0
+        },
+        "padding": {
+         "top": 2.5,
+         "right": 3,
+         "bottom": 2.5,
+         "left": 3
+        }
+       },
+       "bodyStyles": {
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "fontSize": 9.5,
+        "lineHeight": 1,
+        "characterSpacing": 0,
+        "fontColor": "#1e2329",
+        "backgroundColor": "",
+        "borderColor": "#e3e6ea",
+        "borderWidth": {
+         "top": 0.1,
+         "right": 0.1,
+         "bottom": 0.1,
+         "left": 0.1
+        },
+        "padding": {
+         "top": 2.5,
+         "right": 3,
+         "bottom": 2.5,
+         "left": 3
+        },
+        "alternateBackgroundColor": "#f3f5f7"
+       },
+       "columnStyles": {
+        "alignment": {
+         "2": "right",
+         "3": "right"
+        }
+       },
+       "readOnly": true
+      },
+      {
+       "name": "linea-total",
+       "type": "text",
+       "content": "Total: {conDecimales(horas)} h   ·   {enEuros(total)}",
+       "position": {
+        "x": 95,
+        "y": 118
+       },
+       "width": 100,
+       "height": 8,
+       "rotate": 0,
+       "alignment": "right",
+       "verticalAlignment": "top",
+       "fontSize": 12,
+       "textFormat": "plain",
+       "overflow": "visible",
+       "fontVariantFallback": "synthetic",
+       "lineHeight": 1.2,
+       "characterSpacing": 0,
+       "fontColor": "#1e2329",
+       "backgroundColor": "",
+       "borderColor": "#000000",
+       "borderWidth": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "opacity": 1,
+       "strikethrough": false,
+       "underline": false,
+       "readOnly": true
+      },
+      {
+       "name": "linea-notas",
+       "type": "text",
+       "content": "{siVacio(notas, \"\")}",
+       "position": {
+        "x": 15,
+        "y": 128
+       },
+       "width": 180,
+       "height": 6,
+       "rotate": 0,
+       "alignment": "left",
+       "verticalAlignment": "top",
+       "fontSize": 9,
+       "textFormat": "plain",
+       "overflow": "visible",
+       "fontVariantFallback": "synthetic",
+       "lineHeight": 1.2,
+       "characterSpacing": 0,
+       "fontColor": "#4b5563",
+       "backgroundColor": "",
+       "borderColor": "#000000",
+       "borderWidth": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "opacity": 1,
+       "strikethrough": false,
+       "underline": false,
+       "readOnly": true
+      },
+      {
+       "name": "raya",
+       "type": "line",
+       "position": {
+        "x": 15,
+        "y": 277
+       },
+       "width": 180,
+       "height": 0.3,
+       "rotate": 0,
+       "opacity": 1,
+       "readOnly": true,
+       "color": "#e3e6ea"
+      },
+      {
+       "name": "pie",
+       "type": "text",
+       "content": "Henry Arce · Arce Data Lab · Avenida de Catral, 12, 03349 San Isidro (Alicante) · arcedatalab.com · henry@arcedatalab.com",
+       "position": {
+        "x": 15,
+        "y": 279
+       },
+       "width": 180,
+       "height": 5,
+       "rotate": 0,
+       "alignment": "left",
+       "verticalAlignment": "top",
+       "fontSize": 7.5,
+       "textFormat": "plain",
+       "overflow": "visible",
+       "fontVariantFallback": "synthetic",
+       "lineHeight": 1.2,
+       "characterSpacing": 0,
+       "fontColor": "#4b5563",
+       "backgroundColor": "",
+       "borderColor": "#000000",
+       "borderWidth": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       },
+       "opacity": 1,
+       "strikethrough": false,
+       "underline": false,
+       "readOnly": true
+      }
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/generar",
+  "con": "{}",
+  "estado": 404,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No existe la plantilla «»."
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"no-existe\"}",
+  "estado": 404,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No existe la plantilla «no-existe»."
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"resumen\",\"formato\":\"docx\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Las plantillas salen en PDF."
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"resumen\",\"datos\":\"texto\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "datos tiene que ser un objeto o una lista."
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"resumen\"}",
+  "estado": 200,
+  "tipo": "application/pdf",
+  "fichero": "attachment; filename*=UTF-8''resumen.pdf",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 14,
+    "huella": "7bb0a78fb050b36c"
+   }
+  ]
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"resumen\",\"datos\":{\"documento\":\"RS-2026-0014\",\"fecha\":\"2026-10-12\",\"cliente\":{\"nombre\":… (571)",
+  "estado": 200,
+  "tipo": "application/pdf",
+  "fichero": "attachment; filename*=UTF-8''Resumen%20%20octubre.pdf",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 25,
+    "huella": "d0d26cc2f4cc4ca7"
+   },
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 1,
+    "huella": "96ea13500719dc22"
+   }
+  ]
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"resumen\",\"datos\":{\"documento\":\"RS-2026-0014\",\"fecha\":\"2026-10-12\",\"cliente\":{\"nombre\":… (577)",
+  "estado": 200,
+  "tipo": "application/pdf",
+  "fichero": "attachment; filename*=UTF-8''ya.PDF",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 25,
+    "huella": "d0d26cc2f4cc4ca7"
+   },
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 1,
+    "huella": "96ea13500719dc22"
+   }
+  ]
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"completa\",\"datos\":{\"documento\":\"RS-2026-0014\",\"fecha\":\"2026-10-12\",\"cliente\":\"{1+1} y … (552)",
+  "estado": 200,
+  "tipo": "application/pdf",
+  "fichero": "attachment; filename*=UTF-8''completa.pdf",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 24,
+    "huella": "26f352afe0bd4ffb"
+   }
+  ]
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"soporte-parte\",\"datos\":[{\"a\":1}]}",
+  "estado": 200,
+  "tipo": "application/pdf",
+  "fichero": "attachment; filename*=UTF-8''soporte-parte.pdf",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 14,
+    "huella": "7bb0a78fb050b36c"
+   }
+  ]
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"resumen\",\"datos\":{\"documento\":\"RS-2026-0014\",\"fecha\":\"2026-10-12\",\"cliente\":{\"nombre\":… (5719)",
+  "estado": 200,
+  "tipo": "application/pdf",
+  "fichero": "attachment; filename*=UTF-8''resumen.pdf",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 99,
+    "huella": "3fb7af59e6758f47"
+   },
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 124,
+    "huella": "104874f2533f9a1b"
+   },
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 110,
+    "huella": "2eb671a5c1360417"
+   },
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 1,
+    "huella": "0dfc3d51f0edcbb8"
+   }
+  ]
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"resumen\",\"datos\":{\"documento\":\"RS-2026-0014\",\"fecha\":\"2026-10-12\",\"cliente\":{\"nombre\":… (630)",
+  "estado": 200,
+  "tipo": "application/pdf",
+  "fichero": "attachment; filename*=UTF-8''resumen.pdf",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 25,
+    "huella": "d0d26cc2f4cc4ca7"
+   },
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 1,
+    "huella": "96ea13500719dc22"
+   }
+  ]
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"resumen\",\"datos\":{\"x\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… (2202049)",
+  "estado": 413,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Demasiado grande."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/probar",
+  "con": "{\"plantilla\":\"resumen\",\"datos\":{\"documento\":\"RS-2026-0014\",\"fecha\":\"2026-10-12\",\"cliente\":{\"nombre\":… (543)",
+  "estado": 200,
+  "tipo": "application/pdf",
+  "fichero": "attachment; filename*=UTF-8''resumen.pdf",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 25,
+    "huella": "d0d26cc2f4cc4ca7"
+   },
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 1,
+    "huella": "96ea13500719dc22"
+   }
+  ]
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/probar",
+  "con": "{\"plantilla\":\"resumen\",\"datos\":{\"documento\":\"RS-2026-0014\",\"fecha\":\"2026-10-12\",\"cliente\":{\"nombre\":… (630)",
+  "estado": 200,
+  "tipo": "application/pdf",
+  "fichero": "attachment; filename*=UTF-8''resumen.pdf",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 0,
+    "huella": "e3b0c44298fc1c14"
+   }
+  ]
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/probar",
+  "con": "{\"plantilla\":\"resumen\",\"diseno\":{\"schemas\":\"roto\"}}",
+  "estado": 422,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No se ha podido generar el documento: schemas: Invalid input: expected array, received string · basePdf: Invalid input"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/probar",
+  "con": "{\"plantilla\":\"resumen\",\"origen\":{\"conexion\":\"MAL\"}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Conexión no válida."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/conexiones",
+  "con": "{\"clave\":\"\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Nombre: minúsculas, números, guion o guion bajo (erp, soporte-dev…)."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/conexiones",
+  "con": "{\"nombre\":\"Mal Nombre\",\"host\":\"127.0.0.1\",\"puerto\":\"3306\",\"usuario\":\"rs\",\"clave\":\"\",\"base\":\"erp\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Nombre: minúsculas, números, guion o guion bajo (erp, soporte-dev…)."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/conexiones",
+  "con": "{\"nombre\":\"erp\",\"host\":\"a b\",\"puerto\":\"3306\",\"usuario\":\"rs\",\"clave\":\"\",\"base\":\"erp\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Servidor: un nombre (bd-erp, incidencias-db) o una IP."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/conexiones",
+  "con": "{\"nombre\":\"erp\",\"host\":\"127.0.0.1\",\"puerto\":70000,\"usuario\":\"rs\",\"clave\":\"\",\"base\":\"erp\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Puerto no válido."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/conexiones",
+  "con": "{\"nombre\":\"erp\",\"host\":\"127.0.0.1\",\"puerto\":\"3306\",\"usuario\":\"\",\"clave\":\"\",\"base\":\"erp\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Falta el usuario de la base de datos."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/conexiones",
+  "con": "{\"nombre\":\"erp\",\"host\":\"127.0.0.1\",\"puerto\":\"3306\",\"usuario\":\"rs\",\"clave\":\"\",\"base\":\"a b\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Falta el nombre de la base de datos."
+  }
+ },
+ {
+  "conexion": true
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/conexiones",
+  "con": "{\"nombre\":\"erp\",\"host\":\"127.0.0.1\",\"puerto\":\"3306\",\"usuario\":\"rs\",\"clave\":\"\",\"base\":\"erp\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "nombre": "erp",
+   "tipo": "mariadb",
+   "host": "127.0.0.1",
+   "puerto": 3306,
+   "usuario": "rs",
+   "base": "erp",
+   "conClave": true,
+   "creada": "<ahora>",
+   "actualizada": "<ahora>"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/conexiones",
+  "con": "{\"nombre\":\"mala\",\"host\":\"127.0.0.1\",\"puerto\":1,\"usuario\":\"x\",\"base\":\"x\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "nombre": "mala",
+   "tipo": "mariadb",
+   "host": "127.0.0.1",
+   "puerto": 1,
+   "usuario": "x",
+   "base": "x",
+   "conClave": false,
+   "creada": "<ahora>",
+   "actualizada": "<ahora>"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/conexiones",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "nombre": "erp",
+    "tipo": "mariadb",
+    "host": "127.0.0.1",
+    "puerto": 3306,
+    "usuario": "rs",
+    "base": "erp",
+    "conClave": true,
+    "creada": "<ahora>",
+    "actualizada": "<ahora>"
+   },
+   {
+    "nombre": "mala",
+    "tipo": "mariadb",
+    "host": "127.0.0.1",
+    "puerto": 1,
+    "usuario": "x",
+    "base": "x",
+    "conClave": false,
+    "creada": "<ahora>",
+    "actualizada": "<ahora>"
+   }
+  ]
+ },
+ {
+  "probar": [
+   "version",
+   "base"
+  ]
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/conexiones/mala/probar",
+  "con": "{}",
+  "estado": 502,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No se ha podido conectar a «mala»: connect ECONNREFUSED 127.0.0.1:1"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/conexiones/no-existe/probar",
+  "con": "{}",
+  "estado": 404,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No existe la conexión «no-existe»."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/consultar",
+  "con": "{\"origen\":{\"conexion\":\"erp\",\"parametros\":[{\"nombre\":\"id\"}],\"consultas\":[{\"nombre\":\"q\",\"sql\":\"DELETE FROM rs_pedido\"}]},\"parametros\":{\"id\":1}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Consulta «q»: Una consulta tiene que empezar por SELECT o WITH: los informes solo leen."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/consultar",
+  "con": "{\"origen\":{\"conexion\":\"erp\",\"parametros\":[{\"nombre\":\"id\"}],\"consultas\":[{\"nombre\":\"q\",\"sql\":\"SELECT 1; DELETE FROM rs_pedido\"}]},\"parametros\":{\"id\":1}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Consulta «q»: Una sola sentencia por consulta (sin «;» en medio)."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/consultar",
+  "con": "{\"origen\":{\"conexion\":\"erp\",\"parametros\":[{\"nombre\":\"id\"}],\"consultas\":[{\"nombre\":\"q\",\"sql\":\"SELECT * FROM rs_pedido INTO OUTFILE '/tmp/x'\"}]},\"parametros\":{\"id\":1}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Consulta «q»: Las consultas no pueden escribir ficheros."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/consultar",
+  "con": "{\"origen\":{\"conexion\":\"erp\",\"parametros\":[{\"nombre\":\"id\"}],\"consultas\":[{\"nombre\":\"q\",\"sql\":\"WITH x AS (SELECT 1 AS a) SELECT a FROM x\"}]},\"parametros\":{\"id\":1}}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "parametros": {
+    "id": 1
+   },
+   "q": [
+    {
+     "a": 1
+    }
+   ]
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/consultar",
+  "con": "{\"origen\":{\"conexion\":\"erp\",\"parametros\":[{\"nombre\":\"id\"}],\"consultas\":[{\"nombre\":\"q\",\"sql\":\"SELECT * FROM no_existe\"}]},\"parametros\":{\"id\":1}}",
+  "estado": 422,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Consulta «q»: La consulta ha fallado: Table 'erp.no_existe' doesn't exist"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/consultar",
+  "con": "{\"origen\":{\"conexion\":\"erp\",\"parametros\":[{\"nombre\":\"id\"}],\"consultas\":[{\"nombre\":\"q\",\"sql\":\"SELECT * FROM rs_pedido WHERE id = :otro\"}]},\"parametros\":{\"id\":1}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Consulta «q»: Falta el parámetro «otro»."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/consultar",
+  "con": "{\"origen\":{\"conexion\":\"erp\",\"parametros\":[{\"nombre\":\"id\"}],\"consultas\":[{\"nombre\":\"q\",\"sql\":\"/* :nada */ SELECT CAST(total AS CHAR) AS t, total FROM rs_pedido # :fin\"}]},\"parametros\":{\"id\":1}}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "parametros": {
+    "id": 1
+   },
+   "q": [
+    {
+     "t": "150.50",
+     "total": 150.5
+    },
+    {
+     "t": "20.00",
+     "total": 20
+    }
+   ]
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/consultar",
+  "con": "{\"origen\":{\"conexion\":\"erp\",\"parametros\":[{\"nombre\":\"id\"}],\"consultas\":[{\"nombre\":\"q\",\"sql\":\"SELECT 1 FROM rs_linea a, rs_linea b, rs_linea c, rs_linea d, rs_linea e, rs_linea f, rs_linea g, rs_linea h\"}]},\"parametros\":{\"id\":1}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Consulta «q»: La consulta devuelve más de 5000 filas: filtra más."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/consultar",
+  "con": "{}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Elige una conexión y escribe al menos una consulta."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/consultar",
+  "con": "{\"origen\":{\"conexion\":\"erp\",\"parametros\":[{\"nombre\":\"id\",\"prueba\":\"1\"}],\"consultas\":[{\"nombre\":\"pedi… (328)",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "parametros": {
+    "id": "1"
+   },
+   "pedido": {
+    "id": 1,
+    "cliente": "Talleres Pérez",
+    "fecha": "2026-10-12",
+    "total": 150.5,
+    "fijo": ":no"
+   },
+   "lineas": [
+    {
+     "concepto": "Tornillos",
+     "cantidad": 100,
+     "importe": 50.5
+    },
+    {
+     "concepto": "Tuercas",
+     "cantidad": 200,
+     "importe": 100
+    }
+   ]
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/consultar",
+  "con": "{\"origen\":{\"conexion\":\"erp\",\"parametros\":[{\"nombre\":\"id\",\"prueba\":\"1\"}],\"consultas\":[{\"nombre\":\"pedi… (344)",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Falta el parámetro «id»."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/consultar",
+  "con": "{\"origen\":{\"conexion\":\"erp\",\"parametros\":[{\"nombre\":\"id\",\"prueba\":\"1\"}],\"consultas\":[{\"nombre\":\"pedi… (358)",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "El parámetro «id» tiene que ser un texto o un número."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/consultar",
+  "con": "{\"origen\":{\"conexion\":\"no-existe\",\"parametros\":[{\"nombre\":\"id\",\"prueba\":\"1\"}],\"consultas\":[{\"nombre\"… (334)",
+  "estado": 404,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Consulta «pedido»: No existe la conexión «no-existe»."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/plantillas",
+  "con": "{\"nombre\":\"pedido-venta\",\"titulo\":\"Pedido de venta\",\"grupo\":\"Pedido\",\"plantilla\":{\"basePdf\":{\"width\"… (2110)",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "nombre": "pedido-venta",
+   "titulo": "Pedido de venta",
+   "extension": "pdfme",
+   "bytes": 1704,
+   "ejemplo": {},
+   "creada": "<ahora>",
+   "actualizada": "<ahora>",
+   "grupo": "pedido",
+   "origen": {
+    "conexion": "erp",
+    "parametros": [
+     {
+      "nombre": "id",
+      "prueba": "1"
+     }
+    ],
+    "consultas": [
+     {
+      "nombre": "pedido",
+      "una": true,
+      "sql": "SELECT id, cliente, fecha, total, ':no' AS fijo FROM rs_pedido WHERE id = :id -- :tampoco"
+     },
+     {
+      "nombre": "lineas",
+      "una": false,
+      "sql": "SELECT concepto, cantidad, importe FROM rs_linea WHERE pedido_id = :id ORDER BY id;"
+     }
+    ]
+   },
+   "formatos": [
+    "pdf"
+   ]
+  }
+ },
+ {
+  "quien": "erp",
+  "pide": "GET /api/plantillas?grupo=pedido",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "nombre": "pedido-venta",
+    "titulo": "Pedido de venta",
+    "grupo": "pedido",
+    "formatos": [
+     "pdf"
+    ],
+    "parametros": [
+     "id"
+    ]
+   }
+  ]
+ },
+ {
+  "quien": "erp",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"pedido-venta\",\"parametros\":{\"id\":1}}",
+  "estado": 200,
+  "tipo": "application/pdf",
+  "fichero": "attachment; filename*=UTF-8''pedido-venta.pdf",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 10,
+    "huella": "1bbdadfc81c4996d"
+   }
+  ]
+ },
+ {
+  "quien": "erp",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"pedido-venta\",\"parametros\":{\"id\":\"2\"},\"datos\":{\"extra\":1}}",
+  "estado": 200,
+  "tipo": "application/pdf",
+  "fichero": "attachment; filename*=UTF-8''pedido-venta.pdf",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 7,
+    "huella": "e5d1e8685ad6ed16"
+   }
+  ]
+ },
+ {
+  "quien": "erp",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"pedido-venta\"}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No se ha podido generar el documento: Falta el parámetro «id»."
+  }
+ },
+ {
+  "quien": "erp",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"pedido-venta\",\"parametros\":{\"id\":{\"mal\":1}}}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No se ha podido generar el documento: El parámetro «id» tiene que ser un texto o un número."
+  }
+ },
+ {
+  "quien": "erp",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"pedido-venta\",\"parametros\":{\"id\":99}}",
+  "estado": 200,
+  "tipo": "application/pdf",
+  "fichero": "attachment; filename*=UTF-8''pedido-venta.pdf",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 4,
+    "huella": "8369fdd90b89d086"
+   }
+  ]
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/probar",
+  "con": "{\"plantilla\":\"pedido-venta\"}",
+  "estado": 200,
+  "tipo": "application/pdf",
+  "fichero": "attachment; filename*=UTF-8''pedido-venta.pdf",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 10,
+    "huella": "1bbdadfc81c4996d"
+   }
+  ]
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/probar",
+  "con": "{\"plantilla\":\"pedido-venta\",\"origen\":{\"conexion\":\"erp\",\"parametros\":[{\"nombre\":\"id\",\"prueba\":\"2\"}],\"… (355)",
+  "estado": 200,
+  "tipo": "application/pdf",
+  "fichero": "attachment; filename*=UTF-8''pedido-venta.pdf",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 7,
+    "huella": "e5d1e8685ad6ed16"
+   }
+  ]
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/probar",
+  "con": "{\"plantilla\":\"pedido-venta\",\"origen\":{\"conexion\":\"mala\",\"parametros\":[{\"nombre\":\"id\",\"prueba\":\"1\"}],… (356)",
+  "estado": 502,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No se ha podido generar el documento: Consulta «pedido»: No se ha podido conectar a «mala»: connect ECONNREFUSED 127.0.0.1:1"
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/exportar",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "attachment; filename*=UTF-8''informes.json",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "plantillas": [
+    {
+     "nombre": "soporte-parte",
+     "titulo": "Otro",
+     "grupo": "parte",
+     "origen": {
+      "conexion": "",
+      "parametros": [],
+      "consultas": []
+     },
+     "ejemplo": {
+      "documento": "RS-2026-0014",
+      "fecha": "2026-10-12",
+      "cliente": {
+       "nombre": "Multiforte SL",
+       "nif": "B00000000",
+       "direccion": "C/ Ejemplo 1, Madrid"
+      },
+      "periodo": {
+       "desde": "2026-08-19",
+       "hasta": "2026-10-12"
+      },
+      "lineas": [
+       {
+        "dia": "2026-08-21",
+        "concepto": "Revisión de facturas duplicadas",
+        "horas": 1.5,
+        "importe": 60
+       },
+       {
+        "dia": "2026-09-03",
+        "concepto": "Informe mensual de ventas",
+        "horas": 3,
+        "importe": 120
+       },
+       {
+        "dia": "2026-10-10",
+        "concepto": "Soporte a usuarios",
+        "horas": 2.25,
+        "importe": 90
+       }
+      ],
+      "horas": 6.75,
+      "total": 270,
+      "notas": "Importes sin IVA."
+     },
+     "plantilla": {
+      "basePdf": {
+       "width": 210,
+       "height": 297,
+       "padding": [
+        12,
+        15,
+        12,
+        15
+       ]
+      },
+      "schemas": [
+       [
+        {
+         "name": "cabecera",
+         "type": "rectangle",
+         "position": {
+          "x": 15,
+          "y": 12
+         },
+         "width": 180,
+         "height": 24,
+         "rotate": 0,
+         "opacity": 1,
+         "borderWidth": 0,
+         "borderColor": "#0f1b2d",
+         "color": "#0f1b2d",
+         "readOnly": true,
+         "radius": 2
+        },
+        {
+         "name": "marca",
+         "type": "text",
+         "content": "ARCE DATA LAB",
+         "position": {
+          "x": 22,
+          "y": 17
+         },
+         "width": 120,
+         "height": 9,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 18,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#ffffff",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "lema",
+         "type": "text",
+         "content": "DATOS, AUTOMATIZACIÓN Y WEB",
+         "position": {
+          "x": 22,
+          "y": 26
+         },
+         "width": 120,
+         "height": 5,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 7.5,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0.6,
+         "fontColor": "#9db6ff",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "titulo",
+         "type": "text",
+         "content": "Resumen de servicios",
+         "position": {
+          "x": 15,
+          "y": 44
+         },
+         "width": 180,
+         "height": 10,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 18,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#1e2329",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "linea-documento",
+         "type": "text",
+         "content": "Documento: {documento}   ·   Fecha: {comoFecha(fecha)}",
+         "position": {
+          "x": 15,
+          "y": 56
+         },
+         "width": 180,
+         "height": 6,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 10,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#1e2329",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "bloque-cliente",
+         "type": "text",
+         "content": "Cliente: {cliente.nombre} ({cliente.nif})\n{cliente.direccion}",
+         "position": {
+          "x": 15,
+          "y": 63
+         },
+         "width": 180,
+         "height": 11,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 10,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#1e2329",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "linea-periodo",
+         "type": "text",
+         "content": "Periodo: del {comoFecha(periodo.desde)} al {comoFecha(periodo.hasta)}",
+         "position": {
+          "x": 15,
+          "y": 75
+         },
+         "width": 180,
+         "height": 6,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 10,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#1e2329",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "lineas",
+         "type": "table",
+         "position": {
+          "x": 15,
+          "y": 84
+         },
+         "width": 180,
+         "height": 30,
+         "content": "[[\"{comoFecha(dia)}\",\"{concepto}\",\"{conDecimales(horas)}\",\"{enEuros(importe)}\"]]",
+         "showHead": true,
+         "repeatHead": false,
+         "head": [
+          "Día",
+          "Concepto",
+          "Horas",
+          "Importe"
+         ],
+         "headWidthPercentages": [
+          18,
+          52,
+          12,
+          18
+         ],
+         "tableStyles": {
+          "borderColor": "#e3e6ea",
+          "borderWidth": 0.2
+         },
+         "headStyles": {
+          "alignment": "left",
+          "verticalAlignment": "middle",
+          "fontSize": 9.5,
+          "lineHeight": 1,
+          "characterSpacing": 0,
+          "fontColor": "#ffffff",
+          "backgroundColor": "#0f1b2d",
+          "borderColor": "#0f1b2d",
+          "borderWidth": {
+           "top": 0,
+           "right": 0,
+           "bottom": 0,
+           "left": 0
+          },
+          "padding": {
+           "top": 2.5,
+           "right": 3,
+           "bottom": 2.5,
+           "left": 3
+          }
+         },
+         "bodyStyles": {
+          "alignment": "left",
+          "verticalAlignment": "middle",
+          "fontSize": 9.5,
+          "lineHeight": 1,
+          "characterSpacing": 0,
+          "fontColor": "#1e2329",
+          "backgroundColor": "",
+          "borderColor": "#e3e6ea",
+          "borderWidth": {
+           "top": 0.1,
+           "right": 0.1,
+           "bottom": 0.1,
+           "left": 0.1
+          },
+          "padding": {
+           "top": 2.5,
+           "right": 3,
+           "bottom": 2.5,
+           "left": 3
+          },
+          "alternateBackgroundColor": "#f3f5f7"
+         },
+         "columnStyles": {
+          "alignment": {
+           "2": "right",
+           "3": "right"
+          }
+         },
+         "readOnly": true
+        },
+        {
+         "name": "linea-total",
+         "type": "text",
+         "content": "Total: {conDecimales(horas)} h   ·   {enEuros(total)}",
+         "position": {
+          "x": 95,
+          "y": 118
+         },
+         "width": 100,
+         "height": 8,
+         "rotate": 0,
+         "alignment": "right",
+         "verticalAlignment": "top",
+         "fontSize": 12,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#1e2329",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "linea-notas",
+         "type": "text",
+         "content": "{siVacio(notas, \"\")}",
+         "position": {
+          "x": 15,
+          "y": 128
+         },
+         "width": 180,
+         "height": 6,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 9,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#4b5563",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "raya",
+         "type": "line",
+         "position": {
+          "x": 15,
+          "y": 277
+         },
+         "width": 180,
+         "height": 0.3,
+         "rotate": 0,
+         "opacity": 1,
+         "readOnly": true,
+         "color": "#e3e6ea"
+        },
+        {
+         "name": "pie",
+         "type": "text",
+         "content": "Henry Arce · Arce Data Lab · Avenida de Catral, 12, 03349 San Isidro (Alicante) · arcedatalab.com · henry@arcedatalab.com",
+         "position": {
+          "x": 15,
+          "y": 279
+         },
+         "width": 180,
+         "height": 5,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 7.5,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#4b5563",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "nombre": "completa",
+     "titulo": "completa",
+     "grupo": "partes",
+     "origen": {
+      "conexion": "",
+      "parametros": [],
+      "consultas": []
+     },
+     "ejemplo": {
+      "documento": "RS-2026-0014",
+      "fecha": "2026-10-12",
+      "cliente": "{1+1} y {hoy()} <b>& Cía</b>",
+      "periodo": {
+       "desde": "2026-08-19",
+       "hasta": "2026-10-12"
+      },
+      "lineas": [
+       {
+        "dia": "2026-08-21",
+        "concepto": "{1+1}",
+        "horas": 1.5,
+        "importe": 60
+       },
+       {
+        "dia": "2026-09-03",
+        "concepto": "Informe mensual de ventas",
+        "horas": 3,
+        "importe": 120
+       },
+       {
+        "dia": "2026-10-10",
+        "concepto": "Soporte a usuarios",
+        "horas": 2.25,
+        "importe": 90
+       }
+      ],
+      "horas": 6.75,
+      "total": 1234.5,
+      "notas": "Importes sin IVA.",
+      "creada": "<ahora>",
+      "rara": "mañana",
+      "vacia": "",
+      "mandado": "Otro {x}"
+     },
+     "plantilla": {
+      "basePdf": {
+       "width": 210,
+       "height": 297,
+       "padding": [
+        12,
+        15,
+        12,
+        15
+       ]
+      },
+      "schemas": [
+       [
+        {
+         "name": "ayudas",
+         "type": "text",
+         "content": "{enEuros(total)} · {enEuros(total, 0)} · {conDecimales(horas)} · {conDecimales(horas, 1)} · {enEuros(nada)}",
+         "position": {
+          "x": 15,
+          "y": 15
+         },
+         "width": 180,
+         "height": 8,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 18,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#ffffff",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "fechas",
+         "type": "text",
+         "content": "{comoFecha(fecha)} · {comoFecha(fecha, 'larga')} · {comoFecha(creada, 'hora')} · {comoFecha(rara)}",
+         "position": {
+          "x": 15,
+          "y": 25
+         },
+         "width": 180,
+         "height": 8,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 18,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#ffffff",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "cuentas",
+         "type": "text",
+         "content": "{lineas.length} · {horas * 40} · {total > 100 ? 'Mucho' : 'Poco'} · {siVacio(vacia, 'Sin notas')} · {no.existe}",
+         "position": {
+          "x": 15,
+          "y": 35
+         },
+         "width": 180,
+         "height": 8,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 18,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#ffffff",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "literal",
+         "type": "text",
+         "content": "Cliente: {cliente}",
+         "position": {
+          "x": 15,
+          "y": 45
+         },
+         "width": 180,
+         "height": 8,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 18,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#ffffff",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "editable",
+         "type": "text",
+         "content": "Escrito para {cliente}",
+         "position": {
+          "x": 15,
+          "y": 55
+         },
+         "width": 180,
+         "height": 8,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 18,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#ffffff",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": false
+        },
+        {
+         "name": "mandado",
+         "type": "text",
+         "content": "No se ve",
+         "position": {
+          "x": 15,
+          "y": 65
+         },
+         "width": 180,
+         "height": 8,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 18,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#ffffff",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": false
+        },
+        {
+         "name": "foto",
+         "type": "image",
+         "content": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+         "position": {
+          "x": 150,
+          "y": 65
+         },
+         "width": 20,
+         "height": 20,
+         "readOnly": false
+        },
+        {
+         "name": "lineas",
+         "type": "table",
+         "position": {
+          "x": 15,
+          "y": 90
+         },
+         "width": 180,
+         "height": 60,
+         "content": "[[\"{comoFecha(dia)}\",\"{concepto}\",\"{conDecimales(horas)}\",\"{enEuros(importe)}\"]]",
+         "showHead": true,
+         "repeatHead": false,
+         "head": [
+          "Día",
+          "Concepto",
+          "Horas",
+          "Importe"
+         ],
+         "headWidthPercentages": [
+          18,
+          52,
+          12,
+          18
+         ],
+         "tableStyles": {
+          "borderColor": "#e3e6ea",
+          "borderWidth": 0.2
+         },
+         "headStyles": {
+          "alignment": "left",
+          "verticalAlignment": "middle",
+          "fontSize": 9.5,
+          "lineHeight": 1,
+          "characterSpacing": 0,
+          "fontColor": "#ffffff",
+          "backgroundColor": "#0f1b2d",
+          "borderColor": "#0f1b2d",
+          "borderWidth": {
+           "top": 0,
+           "right": 0,
+           "bottom": 0,
+           "left": 0
+          },
+          "padding": {
+           "top": 2.5,
+           "right": 3,
+           "bottom": 2.5,
+           "left": 3
+          }
+         },
+         "bodyStyles": {
+          "alignment": "left",
+          "verticalAlignment": "middle",
+          "fontSize": 9.5,
+          "lineHeight": 1,
+          "characterSpacing": 0,
+          "fontColor": "#1e2329",
+          "backgroundColor": "",
+          "borderColor": "#e3e6ea",
+          "borderWidth": {
+           "top": 0.1,
+           "right": 0.1,
+           "bottom": 0.1,
+           "left": 0.1
+          },
+          "padding": {
+           "top": 2.5,
+           "right": 3,
+           "bottom": 2.5,
+           "left": 3
+          },
+          "alternateBackgroundColor": "#f3f5f7"
+         },
+         "columnStyles": {
+          "alignment": {
+           "2": "right",
+           "3": "right"
+          }
+         },
+         "readOnly": true
+        },
+        {
+         "name": "debajo",
+         "type": "text",
+         "content": "Debajo de la tabla",
+         "position": {
+          "x": 15,
+          "y": 110
+         },
+         "width": 180,
+         "height": 8,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 18,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#ffffff",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "nombre": "resumen",
+     "titulo": "Resumen de servicios",
+     "grupo": "partes",
+     "origen": {
+      "conexion": "",
+      "parametros": [],
+      "consultas": []
+     },
+     "ejemplo": {
+      "documento": "RS-2026-0014",
+      "fecha": "2026-10-12",
+      "cliente": {
+       "nombre": "Multiforte SL",
+       "nif": "B00000000",
+       "direccion": "C/ Ejemplo 1, Madrid"
+      },
+      "periodo": {
+       "desde": "2026-08-19",
+       "hasta": "2026-10-12"
+      },
+      "lineas": [
+       {
+        "dia": "2026-08-21",
+        "concepto": "Revisión de facturas duplicadas",
+        "horas": 1.5,
+        "importe": 60
+       },
+       {
+        "dia": "2026-09-03",
+        "concepto": "Informe mensual de ventas",
+        "horas": 3,
+        "importe": 120
+       },
+       {
+        "dia": "2026-10-10",
+        "concepto": "Soporte a usuarios",
+        "horas": 2.25,
+        "importe": 90
+       }
+      ],
+      "horas": 6.75,
+      "total": 270,
+      "notas": "Importes sin IVA."
+     },
+     "plantilla": {
+      "basePdf": {
+       "width": 210,
+       "height": 297,
+       "padding": [
+        12,
+        15,
+        12,
+        15
+       ]
+      },
+      "schemas": [
+       [
+        {
+         "name": "cabecera",
+         "type": "rectangle",
+         "position": {
+          "x": 15,
+          "y": 12
+         },
+         "width": 180,
+         "height": 24,
+         "rotate": 0,
+         "opacity": 1,
+         "borderWidth": 0,
+         "borderColor": "#0f1b2d",
+         "color": "#0f1b2d",
+         "readOnly": true,
+         "radius": 2
+        },
+        {
+         "name": "marca",
+         "type": "text",
+         "content": "ARCE DATA LAB",
+         "position": {
+          "x": 22,
+          "y": 17
+         },
+         "width": 120,
+         "height": 9,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 18,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#ffffff",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "lema",
+         "type": "text",
+         "content": "DATOS, AUTOMATIZACIÓN Y WEB",
+         "position": {
+          "x": 22,
+          "y": 26
+         },
+         "width": 120,
+         "height": 5,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 7.5,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0.6,
+         "fontColor": "#9db6ff",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "titulo",
+         "type": "text",
+         "content": "Resumen de servicios",
+         "position": {
+          "x": 15,
+          "y": 44
+         },
+         "width": 180,
+         "height": 10,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 18,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#1e2329",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "linea-documento",
+         "type": "text",
+         "content": "Documento: {documento}   ·   Fecha: {comoFecha(fecha)}",
+         "position": {
+          "x": 15,
+          "y": 56
+         },
+         "width": 180,
+         "height": 6,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 10,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#1e2329",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "bloque-cliente",
+         "type": "text",
+         "content": "Cliente: {cliente.nombre} ({cliente.nif})\n{cliente.direccion}",
+         "position": {
+          "x": 15,
+          "y": 63
+         },
+         "width": 180,
+         "height": 11,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 10,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#1e2329",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "linea-periodo",
+         "type": "text",
+         "content": "Periodo: del {comoFecha(periodo.desde)} al {comoFecha(periodo.hasta)}",
+         "position": {
+          "x": 15,
+          "y": 75
+         },
+         "width": 180,
+         "height": 6,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 10,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#1e2329",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "lineas",
+         "type": "table",
+         "position": {
+          "x": 15,
+          "y": 84
+         },
+         "width": 180,
+         "height": 30,
+         "content": "[[\"{comoFecha(dia)}\",\"{concepto}\",\"{conDecimales(horas)}\",\"{enEuros(importe)}\"]]",
+         "showHead": true,
+         "repeatHead": false,
+         "head": [
+          "Día",
+          "Concepto",
+          "Horas",
+          "Importe"
+         ],
+         "headWidthPercentages": [
+          18,
+          52,
+          12,
+          18
+         ],
+         "tableStyles": {
+          "borderColor": "#e3e6ea",
+          "borderWidth": 0.2
+         },
+         "headStyles": {
+          "alignment": "left",
+          "verticalAlignment": "middle",
+          "fontSize": 9.5,
+          "lineHeight": 1,
+          "characterSpacing": 0,
+          "fontColor": "#ffffff",
+          "backgroundColor": "#0f1b2d",
+          "borderColor": "#0f1b2d",
+          "borderWidth": {
+           "top": 0,
+           "right": 0,
+           "bottom": 0,
+           "left": 0
+          },
+          "padding": {
+           "top": 2.5,
+           "right": 3,
+           "bottom": 2.5,
+           "left": 3
+          }
+         },
+         "bodyStyles": {
+          "alignment": "left",
+          "verticalAlignment": "middle",
+          "fontSize": 9.5,
+          "lineHeight": 1,
+          "characterSpacing": 0,
+          "fontColor": "#1e2329",
+          "backgroundColor": "",
+          "borderColor": "#e3e6ea",
+          "borderWidth": {
+           "top": 0.1,
+           "right": 0.1,
+           "bottom": 0.1,
+           "left": 0.1
+          },
+          "padding": {
+           "top": 2.5,
+           "right": 3,
+           "bottom": 2.5,
+           "left": 3
+          },
+          "alternateBackgroundColor": "#f3f5f7"
+         },
+         "columnStyles": {
+          "alignment": {
+           "2": "right",
+           "3": "right"
+          }
+         },
+         "readOnly": true
+        },
+        {
+         "name": "linea-total",
+         "type": "text",
+         "content": "Total: {conDecimales(horas)} h   ·   {enEuros(total)}",
+         "position": {
+          "x": 95,
+          "y": 118
+         },
+         "width": 100,
+         "height": 8,
+         "rotate": 0,
+         "alignment": "right",
+         "verticalAlignment": "top",
+         "fontSize": 12,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#1e2329",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "linea-notas",
+         "type": "text",
+         "content": "{siVacio(notas, \"\")}",
+         "position": {
+          "x": 15,
+          "y": 128
+         },
+         "width": 180,
+         "height": 6,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 9,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#4b5563",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "raya",
+         "type": "line",
+         "position": {
+          "x": 15,
+          "y": 277
+         },
+         "width": 180,
+         "height": 0.3,
+         "rotate": 0,
+         "opacity": 1,
+         "readOnly": true,
+         "color": "#e3e6ea"
+        },
+        {
+         "name": "pie",
+         "type": "text",
+         "content": "Henry Arce · Arce Data Lab · Avenida de Catral, 12, 03349 San Isidro (Alicante) · arcedatalab.com · henry@arcedatalab.com",
+         "position": {
+          "x": 15,
+          "y": 279
+         },
+         "width": 180,
+         "height": 5,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 7.5,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#4b5563",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "nombre": "pedido-venta",
+     "titulo": "Pedido de venta",
+     "grupo": "pedido",
+     "origen": {
+      "conexion": "erp",
+      "parametros": [
+       {
+        "nombre": "id",
+        "prueba": "1"
+       }
+      ],
+      "consultas": [
+       {
+        "nombre": "pedido",
+        "una": true,
+        "sql": "SELECT id, cliente, fecha, total, ':no' AS fijo FROM rs_pedido WHERE id = :id -- :tampoco"
+       },
+       {
+        "nombre": "lineas",
+        "una": false,
+        "sql": "SELECT concepto, cantidad, importe FROM rs_linea WHERE pedido_id = :id ORDER BY id;"
+       }
+      ]
+     },
+     "ejemplo": {},
+     "plantilla": {
+      "basePdf": {
+       "width": 210,
+       "height": 297,
+       "padding": [
+        12,
+        15,
+        12,
+        15
+       ]
+      },
+      "schemas": [
+       [
+        {
+         "name": "cabecera",
+         "type": "text",
+         "content": "Pedido {pedido.id} · {pedido.cliente} · {comoFecha(pedido.fecha)} · {parametros.id}",
+         "position": {
+          "x": 15,
+          "y": 15
+         },
+         "width": 180,
+         "height": 8,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 18,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#ffffff",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "lineas",
+         "type": "table",
+         "position": {
+          "x": 15,
+          "y": 30
+         },
+         "width": 180,
+         "height": 30,
+         "content": "[[\"{concepto}\",\"{cantidad}\",\"{enEuros(importe)}\"]]",
+         "showHead": true,
+         "repeatHead": false,
+         "head": [
+          "Concepto",
+          "Cantidad",
+          "Importe"
+         ],
+         "headWidthPercentages": [
+          50,
+          20,
+          30
+         ],
+         "tableStyles": {
+          "borderColor": "#e3e6ea",
+          "borderWidth": 0.2
+         },
+         "headStyles": {
+          "alignment": "left",
+          "verticalAlignment": "middle",
+          "fontSize": 9.5,
+          "lineHeight": 1,
+          "characterSpacing": 0,
+          "fontColor": "#ffffff",
+          "backgroundColor": "#0f1b2d",
+          "borderColor": "#0f1b2d",
+          "borderWidth": {
+           "top": 0,
+           "right": 0,
+           "bottom": 0,
+           "left": 0
+          },
+          "padding": {
+           "top": 2.5,
+           "right": 3,
+           "bottom": 2.5,
+           "left": 3
+          }
+         },
+         "bodyStyles": {
+          "alignment": "left",
+          "verticalAlignment": "middle",
+          "fontSize": 9.5,
+          "lineHeight": 1,
+          "characterSpacing": 0,
+          "fontColor": "#1e2329",
+          "backgroundColor": "",
+          "borderColor": "#e3e6ea",
+          "borderWidth": {
+           "top": 0.1,
+           "right": 0.1,
+           "bottom": 0.1,
+           "left": 0.1
+          },
+          "padding": {
+           "top": 2.5,
+           "right": 3,
+           "bottom": 2.5,
+           "left": 3
+          },
+          "alternateBackgroundColor": "#f3f5f7"
+         },
+         "columnStyles": {
+          "alignment": {
+           "2": "right",
+           "3": "right"
+          }
+         },
+         "readOnly": true
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "nombre": "ejemplo",
+     "titulo": "Ejemplo: resumen de servicios",
+     "grupo": "",
+     "origen": {
+      "conexion": "",
+      "parametros": [],
+      "consultas": []
+     },
+     "ejemplo": {
+      "documento": "RS-2026-0014",
+      "fecha": "2026-10-12",
+      "cliente": {
+       "nombre": "Multiforte SL",
+       "nif": "B00000000",
+       "direccion": "C/ Ejemplo 1, Madrid"
+      },
+      "periodo": {
+       "desde": "2026-08-19",
+       "hasta": "2026-10-12"
+      },
+      "lineas": [
+       {
+        "dia": "2026-08-21",
+        "concepto": "Revisión de facturas duplicadas",
+        "horas": 1.5,
+        "importe": 60
+       },
+       {
+        "dia": "2026-09-03",
+        "concepto": "Informe mensual de ventas",
+        "horas": 3,
+        "importe": 120
+       },
+       {
+        "dia": "2026-10-10",
+        "concepto": "Soporte a usuarios",
+        "horas": 2.25,
+        "importe": 90
+       }
+      ],
+      "horas": 6.75,
+      "total": 270,
+      "notas": "Importes sin IVA."
+     },
+     "plantilla": {
+      "basePdf": {
+       "width": 210,
+       "height": 297,
+       "padding": [
+        12,
+        15,
+        12,
+        15
+       ]
+      },
+      "schemas": [
+       [
+        {
+         "name": "cabecera",
+         "type": "rectangle",
+         "position": {
+          "x": 15,
+          "y": 12
+         },
+         "width": 180,
+         "height": 24,
+         "rotate": 0,
+         "opacity": 1,
+         "borderWidth": 0,
+         "borderColor": "#0f1b2d",
+         "color": "#0f1b2d",
+         "readOnly": true,
+         "radius": 2
+        },
+        {
+         "name": "marca",
+         "type": "text",
+         "content": "ARCE DATA LAB",
+         "position": {
+          "x": 22,
+          "y": 17
+         },
+         "width": 120,
+         "height": 9,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 18,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#ffffff",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "lema",
+         "type": "text",
+         "content": "DATOS, AUTOMATIZACIÓN Y WEB",
+         "position": {
+          "x": 22,
+          "y": 26
+         },
+         "width": 120,
+         "height": 5,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 7.5,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0.6,
+         "fontColor": "#9db6ff",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "titulo",
+         "type": "text",
+         "content": "Resumen de servicios",
+         "position": {
+          "x": 15,
+          "y": 44
+         },
+         "width": 180,
+         "height": 10,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 18,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#1e2329",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "linea-documento",
+         "type": "text",
+         "content": "Documento: {documento}   ·   Fecha: {comoFecha(fecha)}",
+         "position": {
+          "x": 15,
+          "y": 56
+         },
+         "width": 180,
+         "height": 6,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 10,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#1e2329",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "bloque-cliente",
+         "type": "text",
+         "content": "Cliente: {cliente.nombre} ({cliente.nif})\n{cliente.direccion}",
+         "position": {
+          "x": 15,
+          "y": 63
+         },
+         "width": 180,
+         "height": 11,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 10,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#1e2329",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "linea-periodo",
+         "type": "text",
+         "content": "Periodo: del {comoFecha(periodo.desde)} al {comoFecha(periodo.hasta)}",
+         "position": {
+          "x": 15,
+          "y": 75
+         },
+         "width": 180,
+         "height": 6,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 10,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#1e2329",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "lineas",
+         "type": "table",
+         "position": {
+          "x": 15,
+          "y": 84
+         },
+         "width": 180,
+         "height": 30,
+         "content": "[[\"{comoFecha(dia)}\",\"{concepto}\",\"{conDecimales(horas)}\",\"{enEuros(importe)}\"]]",
+         "showHead": true,
+         "repeatHead": false,
+         "head": [
+          "Día",
+          "Concepto",
+          "Horas",
+          "Importe"
+         ],
+         "headWidthPercentages": [
+          18,
+          52,
+          12,
+          18
+         ],
+         "tableStyles": {
+          "borderColor": "#e3e6ea",
+          "borderWidth": 0.2
+         },
+         "headStyles": {
+          "alignment": "left",
+          "verticalAlignment": "middle",
+          "fontSize": 9.5,
+          "lineHeight": 1,
+          "characterSpacing": 0,
+          "fontColor": "#ffffff",
+          "backgroundColor": "#0f1b2d",
+          "borderColor": "#0f1b2d",
+          "borderWidth": {
+           "top": 0,
+           "right": 0,
+           "bottom": 0,
+           "left": 0
+          },
+          "padding": {
+           "top": 2.5,
+           "right": 3,
+           "bottom": 2.5,
+           "left": 3
+          }
+         },
+         "bodyStyles": {
+          "alignment": "left",
+          "verticalAlignment": "middle",
+          "fontSize": 9.5,
+          "lineHeight": 1,
+          "characterSpacing": 0,
+          "fontColor": "#1e2329",
+          "backgroundColor": "",
+          "borderColor": "#e3e6ea",
+          "borderWidth": {
+           "top": 0.1,
+           "right": 0.1,
+           "bottom": 0.1,
+           "left": 0.1
+          },
+          "padding": {
+           "top": 2.5,
+           "right": 3,
+           "bottom": 2.5,
+           "left": 3
+          },
+          "alternateBackgroundColor": "#f3f5f7"
+         },
+         "columnStyles": {
+          "alignment": {
+           "2": "right",
+           "3": "right"
+          }
+         },
+         "readOnly": true
+        },
+        {
+         "name": "linea-total",
+         "type": "text",
+         "content": "Total: {conDecimales(horas)} h   ·   {enEuros(total)}",
+         "position": {
+          "x": 95,
+          "y": 118
+         },
+         "width": 100,
+         "height": 8,
+         "rotate": 0,
+         "alignment": "right",
+         "verticalAlignment": "top",
+         "fontSize": 12,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#1e2329",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "linea-notas",
+         "type": "text",
+         "content": "{siVacio(notas, \"\")}",
+         "position": {
+          "x": 15,
+          "y": 128
+         },
+         "width": 180,
+         "height": 6,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 9,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#4b5563",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        },
+        {
+         "name": "raya",
+         "type": "line",
+         "position": {
+          "x": 15,
+          "y": 277
+         },
+         "width": 180,
+         "height": 0.3,
+         "rotate": 0,
+         "opacity": 1,
+         "readOnly": true,
+         "color": "#e3e6ea"
+        },
+        {
+         "name": "pie",
+         "type": "text",
+         "content": "Henry Arce · Arce Data Lab · Avenida de Catral, 12, 03349 San Isidro (Alicante) · arcedatalab.com · henry@arcedatalab.com",
+         "position": {
+          "x": 15,
+          "y": 279
+         },
+         "width": 180,
+         "height": 5,
+         "rotate": 0,
+         "alignment": "left",
+         "verticalAlignment": "top",
+         "fontSize": 7.5,
+         "textFormat": "plain",
+         "overflow": "visible",
+         "fontVariantFallback": "synthetic",
+         "lineHeight": 1.2,
+         "characterSpacing": 0,
+         "fontColor": "#4b5563",
+         "backgroundColor": "",
+         "borderColor": "#000000",
+         "borderWidth": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+         },
+         "opacity": 1,
+         "strikethrough": false,
+         "underline": false,
+         "readOnly": true
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "DELETE /api/admin/plantillas/completa",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "ok": true
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "DELETE /api/admin/plantillas/completa",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "ok": true
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/importar",
+  "con": "{}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No hay plantillas que importar."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/importar",
+  "con": "{\"plantillas\":[]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "No hay plantillas que importar."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/importar",
+  "con": "{\"plantillas\":[{\"nombre\":\"MAL\"}]}",
+  "estado": 400,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Nombre: minúsculas, números y guiones (resumen, parte-de-horas…)."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/importar",
+  "con": "{\"plantillas\":[{\"nombre\":\"soporte-parte\",\"titulo\":\"Otro\",\"grupo\":\"parte\",\"origen\":{\"conexion\":\"\",\"pa… (30009)",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "importadas": [
+    "soporte-parte",
+    "completa",
+    "resumen",
+    "pedido-venta",
+    "ejemplo"
+   ]
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/plantillas",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "nombre": "soporte-parte",
+    "titulo": "Otro",
+    "extension": "pdfme",
+    "bytes": 6622,
+    "ejemplo": {
+     "documento": "RS-2026-0014",
+     "fecha": "2026-10-12",
+     "cliente": {
+      "nombre": "Multiforte SL",
+      "nif": "B00000000",
+      "direccion": "C/ Ejemplo 1, Madrid"
+     },
+     "periodo": {
+      "desde": "2026-08-19",
+      "hasta": "2026-10-12"
+     },
+     "lineas": [
+      {
+       "dia": "2026-08-21",
+       "concepto": "Revisión de facturas duplicadas",
+       "horas": 1.5,
+       "importe": 60
+      },
+      {
+       "dia": "2026-09-03",
+       "concepto": "Informe mensual de ventas",
+       "horas": 3,
+       "importe": 120
+      },
+      {
+       "dia": "2026-10-10",
+       "concepto": "Soporte a usuarios",
+       "horas": 2.25,
+       "importe": 90
+      }
+     ],
+     "horas": 6.75,
+     "total": 270,
+     "notas": "Importes sin IVA."
+    },
+    "creada": "<ahora>",
+    "actualizada": "<ahora>",
+    "grupo": "parte",
+    "origen": {
+     "conexion": "",
+     "parametros": [],
+     "consultas": []
+    },
+    "formatos": [
+     "pdf"
+    ]
+   },
+   {
+    "nombre": "completa",
+    "titulo": "completa",
+    "extension": "pdfme",
+    "bytes": 5394,
+    "ejemplo": {
+     "documento": "RS-2026-0014",
+     "fecha": "2026-10-12",
+     "cliente": "{1+1} y {hoy()} <b>& Cía</b>",
+     "periodo": {
+      "desde": "2026-08-19",
+      "hasta": "2026-10-12"
+     },
+     "lineas": [
+      {
+       "dia": "2026-08-21",
+       "concepto": "{1+1}",
+       "horas": 1.5,
+       "importe": 60
+      },
+      {
+       "dia": "2026-09-03",
+       "concepto": "Informe mensual de ventas",
+       "horas": 3,
+       "importe": 120
+      },
+      {
+       "dia": "2026-10-10",
+       "concepto": "Soporte a usuarios",
+       "horas": 2.25,
+       "importe": 90
+      }
+     ],
+     "horas": 6.75,
+     "total": 1234.5,
+     "notas": "Importes sin IVA.",
+     "creada": "<ahora>",
+     "rara": "mañana",
+     "vacia": "",
+     "mandado": "Otro {x}"
+    },
+    "creada": "<ahora>",
+    "actualizada": "<ahora>",
+    "grupo": "partes",
+    "origen": {
+     "conexion": "",
+     "parametros": [],
+     "consultas": []
+    },
+    "formatos": [
+     "pdf"
+    ]
+   },
+   {
+    "nombre": "resumen",
+    "titulo": "Resumen de servicios",
+    "extension": "pdfme",
+    "bytes": 6622,
+    "ejemplo": {
+     "documento": "RS-2026-0014",
+     "fecha": "2026-10-12",
+     "cliente": {
+      "nombre": "Multiforte SL",
+      "nif": "B00000000",
+      "direccion": "C/ Ejemplo 1, Madrid"
+     },
+     "periodo": {
+      "desde": "2026-08-19",
+      "hasta": "2026-10-12"
+     },
+     "lineas": [
+      {
+       "dia": "2026-08-21",
+       "concepto": "Revisión de facturas duplicadas",
+       "horas": 1.5,
+       "importe": 60
+      },
+      {
+       "dia": "2026-09-03",
+       "concepto": "Informe mensual de ventas",
+       "horas": 3,
+       "importe": 120
+      },
+      {
+       "dia": "2026-10-10",
+       "concepto": "Soporte a usuarios",
+       "horas": 2.25,
+       "importe": 90
+      }
+     ],
+     "horas": 6.75,
+     "total": 270,
+     "notas": "Importes sin IVA."
+    },
+    "creada": "<ahora>",
+    "actualizada": "<ahora>",
+    "grupo": "partes",
+    "origen": {
+     "conexion": "",
+     "parametros": [],
+     "consultas": []
+    },
+    "formatos": [
+     "pdf"
+    ]
+   },
+   {
+    "nombre": "pedido-venta",
+    "titulo": "Pedido de venta",
+    "extension": "pdfme",
+    "bytes": 1704,
+    "ejemplo": {},
+    "creada": "<ahora>",
+    "actualizada": "<ahora>",
+    "grupo": "pedido",
+    "origen": {
+     "conexion": "erp",
+     "parametros": [
+      {
+       "nombre": "id",
+       "prueba": "1"
+      }
+     ],
+     "consultas": [
+      {
+       "nombre": "pedido",
+       "una": true,
+       "sql": "SELECT id, cliente, fecha, total, ':no' AS fijo FROM rs_pedido WHERE id = :id -- :tampoco"
+      },
+      {
+       "nombre": "lineas",
+       "una": false,
+       "sql": "SELECT concepto, cantidad, importe FROM rs_linea WHERE pedido_id = :id ORDER BY id;"
+      }
+     ]
+    },
+    "formatos": [
+     "pdf"
+    ]
+   },
+   {
+    "nombre": "ejemplo",
+    "titulo": "Ejemplo: resumen de servicios",
+    "extension": "pdfme",
+    "bytes": 6622,
+    "ejemplo": {
+     "documento": "RS-2026-0014",
+     "fecha": "2026-10-12",
+     "cliente": {
+      "nombre": "Multiforte SL",
+      "nif": "B00000000",
+      "direccion": "C/ Ejemplo 1, Madrid"
+     },
+     "periodo": {
+      "desde": "2026-08-19",
+      "hasta": "2026-10-12"
+     },
+     "lineas": [
+      {
+       "dia": "2026-08-21",
+       "concepto": "Revisión de facturas duplicadas",
+       "horas": 1.5,
+       "importe": 60
+      },
+      {
+       "dia": "2026-09-03",
+       "concepto": "Informe mensual de ventas",
+       "horas": 3,
+       "importe": 120
+      },
+      {
+       "dia": "2026-10-10",
+       "concepto": "Soporte a usuarios",
+       "horas": 2.25,
+       "importe": 90
+      }
+     ],
+     "horas": 6.75,
+     "total": 270,
+     "notas": "Importes sin IVA."
+    },
+    "creada": "<ahora>",
+    "actualizada": "<ahora>",
+    "grupo": "",
+    "origen": {
+     "conexion": "",
+     "parametros": [],
+     "consultas": []
+    },
+    "formatos": [
+     "pdf"
+    ]
+   }
+  ]
+ },
+ {
+  "quien": "pantalla",
+  "pide": "DELETE /api/admin/conexiones/mala",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "ok": true
+  }
+ },
+ {
+  "registro": "",
+  "filas": [
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "pantalla",
+    "pedido-venta",
+    "pdf",
+    "fallido",
+    "Consulta «pedido»: No se ha podido conectar a «mala»: connect ECONNREFUSED 127.0.0.1:1"
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "pantalla",
+    "pedido-venta",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "pantalla",
+    "pedido-venta",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "erp",
+    "pedido-venta",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "erp",
+    "pedido-venta",
+    "pdf",
+    "fallido",
+    "El parámetro «id» tiene que ser un texto o un número."
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "erp",
+    "pedido-venta",
+    "pdf",
+    "fallido",
+    "Falta el parámetro «id»."
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "erp",
+    "pedido-venta",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "erp",
+    "pedido-venta",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "pantalla",
+    "resumen",
+    "pdf",
+    "fallido",
+    "schemas: Invalid input: expected array, received string · basePdf: Invalid input"
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "pantalla",
+    "resumen",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "pantalla",
+    "resumen",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "soporte",
+    "resumen",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "soporte",
+    "resumen",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "soporte",
+    "soporte-parte",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "soporte",
+    "completa",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "soporte",
+    "resumen",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "soporte",
+    "resumen",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "soporte",
+    "resumen",
+    "pdf",
+    "generado",
+    ""
+   ]
+  ]
+ },
+ {
+  "registro": "?app=soporte",
+  "filas": [
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "soporte",
+    "resumen",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "soporte",
+    "resumen",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "soporte",
+    "soporte-parte",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "soporte",
+    "completa",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "soporte",
+    "resumen",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "soporte",
+    "resumen",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "soporte",
+    "resumen",
+    "pdf",
+    "generado",
+    ""
+   ]
+  ]
+ },
+ {
+  "registro": "?app=pantalla",
+  "filas": [
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "pantalla",
+    "pedido-venta",
+    "pdf",
+    "fallido",
+    "Consulta «pedido»: No se ha podido conectar a «mala»: connect ECONNREFUSED 127.0.0.1:1"
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "pantalla",
+    "pedido-venta",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "pantalla",
+    "pedido-venta",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "pantalla",
+    "resumen",
+    "pdf",
+    "fallido",
+    "schemas: Invalid input: expected array, received string · basePdf: Invalid input"
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "pantalla",
+    "resumen",
+    "pdf",
+    "generado",
+    ""
+   ],
+   [
+    "id,app,plantilla,formato,estado,motivo,bytes,ms,creado",
+    "pantalla",
+    "resumen",
+    "pdf",
+    "generado",
+    ""
+   ]
+  ]
+ },
+ {
+  "registro": "?app=nadie",
+  "filas": []
+ },
+ {
+  "quien": "pantalla",
+  "pide": "DELETE /api/admin/llaves/1",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "ok": true
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "DELETE /api/admin/llaves/999",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "ok": true
+  }
+ },
+ {
+  "quien": "soporte",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"resumen\"}",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Llave no válida o revocada."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/llaves",
+  "con": "{\"app\":\"tareas\"}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "llave": "<llave>"
+  }
+ },
+ {
+  "quien": "tareas, la 61",
+  "pide": "GET /api/plantillas",
+  "estado": 429,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Demasiados documentos seguidos: espera un minuto."
+  }
+ },
+ {
+  "quien": "pantalla",
+  "pide": "GET /api/admin/llaves",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "id": 2,
+    "app": "erp",
+    "creada": "<ahora>",
+    "usada": "<ahora>",
+    "revocada": null
+   },
+   {
+    "id": 3,
+    "app": "tareas",
+    "creada": "<ahora>",
+    "usada": "<ahora>",
+    "revocada": null
+   },
+   {
+    "id": 1,
+    "app": "soporte",
+    "creada": "<ahora>",
+    "usada": "<ahora>",
+    "revocada": "<ahora>"
+   }
+  ]
+ },
+ {
+  "quien": "pantalla",
+  "pide": "POST /api/admin/salir",
+  "con": "{}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [
+   "rs_sesion=; Path=/; Expires=<fecha>"
+  ],
+  "datos": {
+   "salir": "login"
+  }
+ },
+ {
+  "quien": "sin entrar",
+  "pide": "GET /api/admin/yo",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "sin entrar",
+  "pide": "GET /api/admin/plantillas",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "sin entrar",
+  "pide": "GET /api/admin/conexiones",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "sin entrar",
+  "pide": "GET /api/admin/registro",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "sin entrar",
+  "pide": "GET /api/admin/llaves",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "sin entrar",
+  "pide": "GET /api/admin/exportar",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "sin entrar",
+  "pide": "POST /api/admin/probar",
+  "con": "{\"plantilla\":\"resumen\"}",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "sin entrar",
+  "pide": "GET /sso?code=x&state=y",
+  "estado": 400,
+  "tipo": "text/html; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [
+   "rs_sso=; Path=/; Expires=<fecha>"
+  ],
+  "datos": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>No se ha podido entrar</title><link rel=\"stylesheet\" href=\"css/rs.css\"></head><body><main class=\"aviso\"><h1>No se ha podido entrar</h1><p>La vuelta de Keycloak no es válida o ha caducado.</p><p><a class=\"boton\" href=\"login\">Volver a entrar</a></p></main></body></html>"
+ },
+ {
+  "quien": "it",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "fichero": "",
+  "destino": "<keycloak>/protocol/openid-connect/auth?client_id=report-server&response_type=code&scope=openid&redirect_uri=<rs>%2Fsso&state=<azar>",
+  "cookies": [
+   "rs_sso=<azar>; Max-Age=600; Path=/; Expires=<fecha>; HttpOnly; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to <keycloak>/protocol/openid-connect/auth?client_id=report-server&response_type=code&scope=openid&redirect_uri=<rs>%2Fsso&state=<azar>"
+ },
+ {
+  "quien": "it",
+  "pide": "GET /sso?code=it&state=<azar>",
+  "estado": 400,
+  "tipo": "text/html; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [
+   "rs_sso=; Path=/; Expires=<fecha>"
+  ],
+  "datos": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>No se ha podido entrar</title><link rel=\"stylesheet\" href=\"css/rs.css\"></head><body><main class=\"aviso\"><h1>No se ha podido entrar</h1><p>La vuelta de Keycloak no es válida o ha caducado.</p><p><a class=\"boton\" href=\"login\">Volver a entrar</a></p></main></body></html>"
+ },
+ {
+  "quien": "it",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "fichero": "",
+  "destino": "<keycloak>/protocol/openid-connect/auth?client_id=report-server&response_type=code&scope=openid&redirect_uri=<rs>%2Fsso&state=<azar>",
+  "cookies": [
+   "rs_sso=<azar>; Max-Age=600; Path=/; Expires=<fecha>; HttpOnly; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to <keycloak>/protocol/openid-connect/auth?client_id=report-server&response_type=code&scope=openid&redirect_uri=<rs>%2Fsso&state=<azar>"
+ },
+ {
+  "quien": "it",
+  "pide": "GET /sso?code=it&state=<azar>",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "fichero": "",
+  "destino": "/",
+  "cookies": [
+   "rs_sso=; Path=/; Expires=<fecha>",
+   "rs_sesion=<azar>; Max-Age=43200; Path=/; Expires=<fecha>; HttpOnly; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to /"
+ },
+ {
+  "quien": "it",
+  "pide": "GET /api/admin/yo",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "usuario": "it",
+   "base": "<rs>"
+  }
+ },
+ {
+  "quien": "admin",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "fichero": "",
+  "destino": "<keycloak>/protocol/openid-connect/auth?client_id=report-server&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<rs sin http>%2Freport-server%2Fsso&state=<azar>",
+  "cookies": [
+   "rs_sso=<azar>; Max-Age=600; Path=/report-server/; Expires=<fecha>; HttpOnly; Secure; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to <keycloak>/protocol/openid-connect/auth?client_id=report-server&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<rs sin http>%2Freport-server%2Fsso&state=<azar>"
+ },
+ {
+  "quien": "admin",
+  "pide": "GET /sso?code=admin&state=<azar>",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "fichero": "",
+  "destino": "/report-server/",
+  "cookies": [
+   "rs_sso=; Path=/report-server/; Expires=<fecha>",
+   "rs_sesion=<azar>; Max-Age=43200; Path=/report-server/; Expires=<fecha>; HttpOnly; Secure; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to /report-server/"
+ },
+ {
+  "quien": "admin",
+  "pide": "GET /api/admin/yo",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "usuario": "admin",
+   "base": "https://<rs sin http>/report-server"
+  }
+ },
+ {
+  "quien": "admin",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "fichero": "",
+  "destino": "/report-server/",
+  "cookies": [],
+  "datos": "Found. Redirecting to /report-server/"
+ },
+ {
+  "quien": "admin",
+  "pide": "POST /api/admin/salir",
+  "con": "{}",
+  "estado": 200,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [
+   "rs_sesion=; Path=/report-server/; Expires=<fecha>"
+  ],
+  "datos": {
+   "salir": "<keycloak>/protocol/openid-connect/logout?client_id=report-server&post_logout_redirect_uri=https%3A%2F%2F<rs sin http>%2Freport-server%2F"
+  }
+ },
+ {
+  "quien": "admin",
+  "pide": "GET /api/admin/yo",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "raso",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "fichero": "",
+  "destino": "<keycloak>/protocol/openid-connect/auth?client_id=report-server&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<rs sin http>%2Freport-server%2Fsso&state=<azar>",
+  "cookies": [
+   "rs_sso=<azar>; Max-Age=600; Path=/report-server/; Expires=<fecha>; HttpOnly; Secure; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to <keycloak>/protocol/openid-connect/auth?client_id=report-server&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<rs sin http>%2Freport-server%2Fsso&state=<azar>"
+ },
+ {
+  "quien": "raso",
+  "pide": "GET /sso?code=raso&state=<azar>",
+  "estado": 403,
+  "tipo": "text/html; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [
+   "rs_sso=; Path=/report-server/; Expires=<fecha>"
+  ],
+  "datos": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Sin acceso</title><link rel=\"stylesheet\" href=\"css/rs.css\"></head><body><main class=\"aviso\"><h1>Sin acceso</h1><p>raso no administra Report Server.</p><p><a class=\"boton\" href=\"<keycloak>/protocol/openid-connect/logout?client_id=report-server&amp;post_logout_redirect_uri=https%3A%2F%2F<rs sin http>%2Freport-server%2F\">Entrar con otro usuario</a></p></main></body></html>"
+ },
+ {
+  "quien": "raso",
+  "pide": "GET /api/admin/yo",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "dev",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "fichero": "",
+  "destino": "<keycloak>/protocol/openid-connect/auth?client_id=report-server&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<rs sin http>%2Freport-server%2Fsso&state=<azar>",
+  "cookies": [
+   "rs_sso=<azar>; Max-Age=600; Path=/report-server/; Expires=<fecha>; HttpOnly; Secure; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to <keycloak>/protocol/openid-connect/auth?client_id=report-server&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<rs sin http>%2Freport-server%2Fsso&state=<azar>"
+ },
+ {
+  "quien": "dev",
+  "pide": "GET /sso?code=dev&state=<azar>",
+  "estado": 403,
+  "tipo": "text/html; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [
+   "rs_sso=; Path=/report-server/; Expires=<fecha>"
+  ],
+  "datos": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Sin acceso</title><link rel=\"stylesheet\" href=\"css/rs.css\"></head><body><main class=\"aviso\"><h1>Sin acceso</h1><p>dev no administra Report Server.</p><p><a class=\"boton\" href=\"<keycloak>/protocol/openid-connect/logout?client_id=report-server&amp;post_logout_redirect_uri=https%3A%2F%2F<rs sin http>%2Freport-server%2F\">Entrar con otro usuario</a></p></main></body></html>"
+ },
+ {
+  "quien": "dev",
+  "pide": "GET /api/admin/yo",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "malo",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "fichero": "",
+  "destino": "<keycloak>/protocol/openid-connect/auth?client_id=report-server&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<rs sin http>%2Freport-server%2Fsso&state=<azar>",
+  "cookies": [
+   "rs_sso=<azar>; Max-Age=600; Path=/report-server/; Expires=<fecha>; HttpOnly; Secure; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to <keycloak>/protocol/openid-connect/auth?client_id=report-server&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<rs sin http>%2Freport-server%2Fsso&state=<azar>"
+ },
+ {
+  "quien": "malo",
+  "pide": "GET /sso?code=malo&state=<azar>",
+  "estado": 502,
+  "tipo": "text/html; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [
+   "rs_sso=; Path=/report-server/; Expires=<fecha>"
+  ],
+  "datos": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>No se ha podido entrar</title><link rel=\"stylesheet\" href=\"css/rs.css\"></head><body><main class=\"aviso\"><h1>No se ha podido entrar</h1><p>Keycloak no ha confirmado la entrada.</p><p><a class=\"boton\" href=\"login\">Volver a entrar</a></p></main></body></html>"
+ },
+ {
+  "quien": "malo",
+  "pide": "GET /api/admin/yo",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /login",
+  "estado": 302,
+  "tipo": "text/plain; charset=utf-8",
+  "fichero": "",
+  "destino": "<keycloak>/protocol/openid-connect/auth?client_id=report-server&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<rs sin http>%2Freport-server%2Fsso&state=<azar>",
+  "cookies": [
+   "rs_sso=<azar>; Max-Age=600; Path=/report-server/; Expires=<fecha>; HttpOnly; Secure; SameSite=Lax"
+  ],
+  "datos": "Found. Redirecting to <keycloak>/protocol/openid-connect/auth?client_id=report-server&response_type=code&scope=openid&redirect_uri=https%3A%2F%2F<rs sin http>%2Freport-server%2Fsso&state=<azar>"
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /sso?code=nadie&state=<azar>",
+  "estado": 502,
+  "tipo": "text/html; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [
+   "rs_sso=; Path=/report-server/; Expires=<fecha>"
+  ],
+  "datos": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>No se ha podido entrar</title><link rel=\"stylesheet\" href=\"css/rs.css\"></head><body><main class=\"aviso\"><h1>No se ha podido entrar</h1><p>Keycloak no ha confirmado la entrada.</p><p><a class=\"boton\" href=\"login\">Volver a entrar</a></p></main></body></html>"
+ },
+ {
+  "quien": "nadie",
+  "pide": "GET /api/admin/yo",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ },
+ {
+  "quien": "erp",
+  "pide": "POST /api/generar",
+  "con": "{\"plantilla\":\"resumen\",\"datos\":{\"documento\":\"RS-2026-0014\",\"fecha\":\"2026-10-12\",\"cliente\":{\"nombre\":… (543)",
+  "estado": 200,
+  "tipo": "application/pdf",
+  "fichero": "attachment; filename*=UTF-8''resumen.pdf",
+  "destino": "",
+  "cookies": [],
+  "datos": [
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 25,
+    "huella": "d0d26cc2f4cc4ca7"
+   },
+   {
+    "ancho": 595,
+    "alto": 842,
+    "letras": 1,
+    "huella": "96ea13500719dc22"
+   }
+  ]
+ },
+ {
+  "guardado": {
+   "ficheros": [
+    "completa.json",
+    "ejemplo.json",
+    "pedido-venta.json",
+    "resumen.json",
+    "soporte-parte.json"
+   ],
+   "plantilla": [
+    {
+     "nombre": "ejemplo",
+     "titulo": "Ejemplo: resumen de servicios",
+     "extension": "pdfme",
+     "bytes": 6622,
+     "ejemplo": "{\"documento\":\"RS-2026-0014\",\"fecha\":\"2026-10-12\",\"cliente\":{\"nombre\":\"Multiforte SL\",\"nif\":\"B00000000\",\"direccion\":\"C/ Ejemplo 1, Madrid\"},\"periodo\":{\"desde\":\"2026-08-19\",\"hasta\":\"2026-10-12\"},\"lineas\":[{\"dia\":\"2026-08-21\",\"concepto\":\"Revisión de facturas duplicadas\",\"horas\":1.5,\"importe\":60},{\"dia\":\"2026-09-03\",\"concepto\":\"Informe mensual de ventas\",\"horas\":3,\"importe\":120},{\"dia\":\"2026-10-10\",\"concepto\":\"Soporte a usuarios\",\"horas\":2.25,\"importe\":90}],\"horas\":6.75,\"total\":270,\"notas\":\"Importes sin IVA.\"}",
+     "creada": "<ahora>",
+     "actualizada": "<ahora>",
+     "grupo": "",
+     "origen": "{\"conexion\":\"\",\"parametros\":[],\"consultas\":[]}"
+    },
+    {
+     "nombre": "resumen",
+     "titulo": "Resumen de servicios",
+     "extension": "pdfme",
+     "bytes": 6622,
+     "ejemplo": "{\"documento\":\"RS-2026-0014\",\"fecha\":\"2026-10-12\",\"cliente\":{\"nombre\":\"Multiforte SL\",\"nif\":\"B00000000\",\"direccion\":\"C/ Ejemplo 1, Madrid\"},\"periodo\":{\"desde\":\"2026-08-19\",\"hasta\":\"2026-10-12\"},\"lineas\":[{\"dia\":\"2026-08-21\",\"concepto\":\"Revisión de facturas duplicadas\",\"horas\":1.5,\"importe\":60},{\"dia\":\"2026-09-03\",\"concepto\":\"Informe mensual de ventas\",\"horas\":3,\"importe\":120},{\"dia\":\"2026-10-10\",\"concepto\":\"Soporte a usuarios\",\"horas\":2.25,\"importe\":90}],\"horas\":6.75,\"total\":270,\"notas\":\"Importes sin IVA.\"}",
+     "creada": "<ahora>",
+     "actualizada": "<ahora>",
+     "grupo": "partes",
+     "origen": "{\"conexion\":\"\",\"parametros\":[],\"consultas\":[]}"
+    },
+    {
+     "nombre": "soporte-parte",
+     "titulo": "Otro",
+     "extension": "pdfme",
+     "bytes": 6622,
+     "ejemplo": "{\"documento\":\"RS-2026-0014\",\"fecha\":\"2026-10-12\",\"cliente\":{\"nombre\":\"Multiforte SL\",\"nif\":\"B00000000\",\"direccion\":\"C/ Ejemplo 1, Madrid\"},\"periodo\":{\"desde\":\"2026-08-19\",\"hasta\":\"2026-10-12\"},\"lineas\":[{\"dia\":\"2026-08-21\",\"concepto\":\"Revisión de facturas duplicadas\",\"horas\":1.5,\"importe\":60},{\"dia\":\"2026-09-03\",\"concepto\":\"Informe mensual de ventas\",\"horas\":3,\"importe\":120},{\"dia\":\"2026-10-10\",\"concepto\":\"Soporte a usuarios\",\"horas\":2.25,\"importe\":90}],\"horas\":6.75,\"total\":270,\"notas\":\"Importes sin IVA.\"}",
+     "creada": "<ahora>",
+     "actualizada": "<ahora>",
+     "grupo": "parte",
+     "origen": "{\"conexion\":\"\",\"parametros\":[],\"consultas\":[]}"
+    },
+    {
+     "nombre": "pedido-venta",
+     "titulo": "Pedido de venta",
+     "extension": "pdfme",
+     "bytes": 1704,
+     "ejemplo": "{}",
+     "creada": "<ahora>",
+     "actualizada": "<ahora>",
+     "grupo": "pedido",
+     "origen": "{\"conexion\":\"erp\",\"parametros\":[{\"nombre\":\"id\",\"prueba\":\"1\"}],\"consultas\":[{\"nombre\":\"pedido\",\"una\":true,\"sql\":\"SELECT id, cliente, fecha, total, ':no' AS fijo FROM rs_pedido WHERE id = :id -- :tampoco\"},{\"nombre\":\"lineas\",\"una\":false,\"sql\":\"SELECT concepto, cantidad, importe FROM rs_linea WHERE pedido_id = :id ORDER BY id;\"}]}"
+    },
+    {
+     "nombre": "completa",
+     "titulo": "completa",
+     "extension": "pdfme",
+     "bytes": 5394,
+     "ejemplo": "{\"documento\":\"RS-2026-0014\",\"fecha\":\"2026-10-12\",\"cliente\":\"{1+1} y {hoy()} <b>& Cía</b>\",\"periodo\":{\"desde\":\"2026-08-19\",\"hasta\":\"2026-10-12\"},\"lineas\":[{\"dia\":\"2026-08-21\",\"concepto\":\"{1+1}\",\"horas\":1.5,\"importe\":60},{\"dia\":\"2026-09-03\",\"concepto\":\"Informe mensual de ventas\",\"horas\":3,\"importe\":120},{\"dia\":\"2026-10-10\",\"concepto\":\"Soporte a usuarios\",\"horas\":2.25,\"importe\":90}],\"horas\":6.75,\"total\":1234.5,\"notas\":\"Importes sin IVA.\",\"creada\":\"<ahora>\",\"rara\":\"mañana\",\"vacia\":\"\",\"mandado\":\"Otro {x}\"}",
+     "creada": "<ahora>",
+     "actualizada": "<ahora>",
+     "grupo": "partes",
+     "origen": "{\"conexion\":\"\",\"parametros\":[],\"consultas\":[]}"
+    }
+   ],
+   "llave": [
+    {
+     "id": 1,
+     "app": "soporte",
+     "creada": "<ahora>",
+     "usada": "<ahora>",
+     "revocada": "<ahora>",
+     "hash": 64
+    },
+    {
+     "id": 2,
+     "app": "erp",
+     "creada": "<ahora>",
+     "usada": "<ahora>",
+     "revocada": null,
+     "hash": 64
+    },
+    {
+     "id": 3,
+     "app": "tareas",
+     "creada": "<ahora>",
+     "usada": "<ahora>",
+     "revocada": null,
+     "hash": 64
+    }
+   ],
+   "generado": [
+    {
+     "id": 1,
+     "app": "soporte",
+     "plantilla": "resumen",
+     "formato": "pdf",
+     "estado": "generado",
+     "motivo": "",
+     "bytes": 1,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 2,
+     "app": "soporte",
+     "plantilla": "resumen",
+     "formato": "pdf",
+     "estado": "generado",
+     "motivo": "",
+     "bytes": 1,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 3,
+     "app": "soporte",
+     "plantilla": "resumen",
+     "formato": "pdf",
+     "estado": "generado",
+     "motivo": "",
+     "bytes": 1,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 4,
+     "app": "soporte",
+     "plantilla": "completa",
+     "formato": "pdf",
+     "estado": "generado",
+     "motivo": "",
+     "bytes": 1,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 5,
+     "app": "soporte",
+     "plantilla": "soporte-parte",
+     "formato": "pdf",
+     "estado": "generado",
+     "motivo": "",
+     "bytes": 1,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 6,
+     "app": "soporte",
+     "plantilla": "resumen",
+     "formato": "pdf",
+     "estado": "generado",
+     "motivo": "",
+     "bytes": 1,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 7,
+     "app": "soporte",
+     "plantilla": "resumen",
+     "formato": "pdf",
+     "estado": "generado",
+     "motivo": "",
+     "bytes": 1,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 8,
+     "app": "pantalla",
+     "plantilla": "resumen",
+     "formato": "pdf",
+     "estado": "generado",
+     "motivo": "",
+     "bytes": 1,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 9,
+     "app": "pantalla",
+     "plantilla": "resumen",
+     "formato": "pdf",
+     "estado": "generado",
+     "motivo": "",
+     "bytes": 1,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 10,
+     "app": "pantalla",
+     "plantilla": "resumen",
+     "formato": "pdf",
+     "estado": "fallido",
+     "motivo": "schemas: Invalid input: expected array, received string · basePdf: Invalid input",
+     "bytes": 0,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 11,
+     "app": "erp",
+     "plantilla": "pedido-venta",
+     "formato": "pdf",
+     "estado": "generado",
+     "motivo": "",
+     "bytes": 1,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 12,
+     "app": "erp",
+     "plantilla": "pedido-venta",
+     "formato": "pdf",
+     "estado": "generado",
+     "motivo": "",
+     "bytes": 1,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 13,
+     "app": "erp",
+     "plantilla": "pedido-venta",
+     "formato": "pdf",
+     "estado": "fallido",
+     "motivo": "Falta el parámetro «id».",
+     "bytes": 0,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 14,
+     "app": "erp",
+     "plantilla": "pedido-venta",
+     "formato": "pdf",
+     "estado": "fallido",
+     "motivo": "El parámetro «id» tiene que ser un texto o un número.",
+     "bytes": 0,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 15,
+     "app": "erp",
+     "plantilla": "pedido-venta",
+     "formato": "pdf",
+     "estado": "generado",
+     "motivo": "",
+     "bytes": 1,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 16,
+     "app": "pantalla",
+     "plantilla": "pedido-venta",
+     "formato": "pdf",
+     "estado": "generado",
+     "motivo": "",
+     "bytes": 1,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 17,
+     "app": "pantalla",
+     "plantilla": "pedido-venta",
+     "formato": "pdf",
+     "estado": "generado",
+     "motivo": "",
+     "bytes": 1,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 18,
+     "app": "pantalla",
+     "plantilla": "pedido-venta",
+     "formato": "pdf",
+     "estado": "fallido",
+     "motivo": "Consulta «pedido»: No se ha podido conectar a «mala»: connect ECONNREFUSED 127.0.0.1:1",
+     "bytes": 0,
+     "creado": "<ahora>"
+    },
+    {
+     "id": 19,
+     "app": "erp",
+     "plantilla": "resumen",
+     "formato": "pdf",
+     "estado": "generado",
+     "motivo": "",
+     "bytes": 1,
+     "creado": "<ahora>"
+    }
+   ],
+   "sesion": [
+    {
+     "usuario": "it",
+     "caduca": "<ahora>",
+     "token_hash": 64
+    }
+   ],
+   "conexion": [
+    {
+     "nombre": "erp",
+     "tipo": "mariadb",
+     "host": "127.0.0.1",
+     "puerto": 3306,
+     "usuario": "rs",
+     "clave": 1,
+     "base": "erp",
+     "creada": "<ahora>",
+     "actualizada": "<ahora>"
+    }
+   ]
+  }
+ },
+ {
+  "quien": "sin Keycloak",
+  "pide": "GET /login",
+  "estado": 503,
+  "tipo": "text/html; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": "<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Sin entrada</title><link rel=\"stylesheet\" href=\"css/rs.css\"></head><body><main class=\"aviso\"><h1>Sin entrada</h1><p>Keycloak no está configurado (AUTH_MODO=sso).</p></main></body></html>"
+ },
+ {
+  "quien": "sin Keycloak",
+  "pide": "GET /api/admin/yo",
+  "estado": 401,
+  "tipo": "application/json; charset=utf-8",
+  "fichero": "",
+  "destino": "",
+  "cookies": [],
+  "datos": {
+   "error": "Vuelve a entrar."
+  }
+ }
+]
