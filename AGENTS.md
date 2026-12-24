@@ -1,12 +1,14 @@
 # Guía para agentes (larceing/report-server)
 
-Report Server: los informes en PDF de todas las apps. Ruta `/report-server/`, grupo `ReportServer`.
+Bragi (antes, Report Server): los informes en PDF de todas las apps. Ruta `/report-server/`, grupo `ReportServer`.
 Interfaz y documentación en español; las pantallas, también en inglés.
 
 - **La referencia es el framework, nunca otra app.** Lo que falte se añade antes al framework.
 - **Las conexiones no se rompen.** Direcciones, llaves, mensajes de error, datos guardados y el dibujo de los PDF son
   los de `tests/contrato/esperado.json`, grabado con la versión de antes del framework. No se vuelve a grabar para que
   pase una prueba.
+- El nombre que se ve es Bragi. `ruta`, contenedor, grupo, cliente y `report-server.db` no cambian: si cambia la `ruta`,
+  el servidor da de alta otra app, vacía. El mensaje `plantilla_ilegible` conserva el nombre antiguo: es del contrato.
 - Las llaves se guardan como huella (sha256) y se ven una sola vez. Las contraseñas de las bases de datos van cifradas
   (AES-256-GCM, `/datos/.clave-conexiones` o `RS_CLAVE`) y no salen nunca. Nada de eso se escribe en registros ni pruebas.
 - El servidor va por módulos en `src/modulos/<módulo>/`: `rutas.js` solo recibe y responde. Lo común, en `src/plataforma/`.

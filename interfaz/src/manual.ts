@@ -4,7 +4,7 @@ export type Capitulo = { titulo: string; parrafos: string[] };
 
 export const MANUAL: Record<Idioma, Capitulo[]> = {
   es: [
-    { titulo: "Qué es Report Server", parrafos: ["Aquí se diseñan los informes en PDF de todas las aplicaciones. Cada aplicación manda sus datos con el nombre de una plantilla y recibe el PDF."] },
+    { titulo: "Qué es Bragi", parrafos: ["Aquí se diseñan los informes en PDF de todas las aplicaciones. Cada aplicación manda sus datos con el nombre de una plantilla y recibe el PDF."] },
     { titulo: "Diseñar una plantilla", parrafos: ["En Diseño, a la izquierda están las piezas: texto, tabla, imagen, línea, QR… Arrástralas a la página y cambia a la derecha su tamaño, su letra y sus colores.", "«Vista previa» enseña el PDF con los datos de ejemplo, aunque no hayas guardado. Ctrl + S guarda."] },
     { titulo: "Poner datos en un texto", parrafos: ["Escribe el nombre del dato entre llaves: Cliente: {cliente.nombre}. Con un punto se entra en un objeto. Si un dato no llega, la marca sale tal cual.", "También valen cuentas y condiciones: {horas * 40}, {lineas.length}, {pagado ? 'Pagado' : 'Pendiente'}."] },
     { titulo: "Tablas", parrafos: ["Ponle de nombre el de la lista de los datos, por ejemplo lineas. En su primera fila escribe la marca de cada columna: {concepto}, {enEuros(importe)}. Se repite por cada elemento y, si no cabe, sigue en otra página."] },
@@ -17,7 +17,7 @@ export const MANUAL: Record<Idioma, Capitulo[]> = {
     { titulo: "Atajos", parrafos: ["Ctrl + K abre el buscador desde cualquier pantalla. Escape sale de la pantalla completa del diseñador."] },
   ],
   en: [
-    { titulo: "What Report Server is", parrafos: ["This is where the PDF reports of every application are designed. Each application sends its data with the name of a template and gets the PDF back."] },
+    { titulo: "What Bragi is", parrafos: ["This is where the PDF reports of every application are designed. Each application sends its data with the name of a template and gets the PDF back."] },
     { titulo: "Design a template", parrafos: ["In Design, the pieces are on the left: text, table, image, line, QR… Drag them to the page and change their size, font and colours on the right.", "“Preview” shows the PDF with the sample data, even if you have not saved. Ctrl + S saves."] },
     { titulo: "Put data in a text", parrafos: ["Write the name of the value in braces: Customer: {cliente.nombre}. A dot goes inside an object. If a value does not arrive, the mark is printed as it is.", "Sums and conditions work too: {horas * 40}, {lineas.length}, {pagado ? 'Paid' : 'Pending'}."] },
     { titulo: "Tables", parrafos: ["Name it like the list in the data, for example lineas. In its first row write the mark of each column: {concepto}, {enEuros(importe)}. It repeats for each item and, if it does not fit, continues on another page."] },

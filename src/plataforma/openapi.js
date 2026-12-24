@@ -38,7 +38,7 @@ function openapi(partes, version, prefijo) {
   }
   return {
     openapi: '3.1.0',
-    info: { title: 'Report Server', version },
+    info: { title: 'Bragi', version },
     servers: [{ url: prefijo + '/api/v1' }],
     components: {
       schemas: { Error: ERROR },

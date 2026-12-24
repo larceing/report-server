@@ -1,5 +1,5 @@
 {
-  "nombre": "Report Server",
+  "nombre": "Bragi",
   "ruta": "report-server",
   "grupo": "ReportServer",
   "puerto": 3000,

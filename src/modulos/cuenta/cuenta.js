@@ -89,7 +89,7 @@ const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // Lo que se ve cuando no se ha podido entrar: todavía no hay sesión ni pantallas.
 function aviso(res, status, titulo, texto, enlace) {
   res.status(status).type('html').send('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<title>' + esc(titulo) + ' · Report Server</title><style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;box-sizing:border-box;' +
+    '<title>' + esc(titulo) + ' · Bragi</title><style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;box-sizing:border-box;' +
     'font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:light-dark(#f4f6f8,#111418);color:light-dark(#17202a,#e8ebef)}' +
     'main{width:100%;max-width:420px;box-sizing:border-box;padding:24px;border:1px solid light-dark(#dfe4ea,#2c323b);border-radius:12px;background:light-dark(#fff,#1a1e24)}' +
     'h1{font-size:20px;margin:0 0 8px}p{margin:0 0 16px}a{display:inline-block;min-height:44px;line-height:44px;padding:0 18px;border-radius:8px;background:#2f6fb0;color:#fff;font-weight:600;text-decoration:none}</style>' +
@@ -118,7 +118,7 @@ const vuelta = ruta(async (req, res) => {
     return null;
   });
   if (!p) return aviso(res, 502, 'No se ha podido entrar', 'Keycloak no ha confirmado la entrada.', otra);
-  if (!p.admin) return aviso(res, 403, 'Sin acceso', p.usuario + ' no administra Report Server.', { url: sso.urlLogout(req), texto: 'Entrar con otro usuario' });
+  if (!p.admin) return aviso(res, 403, 'Sin acceso', p.usuario + ' no administra Bragi.', { url: sso.urlLogout(req), texto: 'Entrar con otro usuario' });
   abrir(req, res, p);
   res.redirect('/');
 });

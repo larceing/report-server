@@ -5,9 +5,9 @@ const path = require('path');
 const esperado = require('./esperado.json');
 const { escenario } = require('./escenario');
 
-// Lo único que cambia a propósito: el aspecto de las páginas de aviso de la entrada.
+// Lo único que cambia a propósito: el aspecto de las páginas de aviso de la entrada y el nombre que se ve en ellas.
 const comparable = p => (/^text\/html/.test(p.tipo || '')
-  ? { ...p, datos: String(p.datos).replace(/^.*<main[^>]*>/s, '').replace(/<\/?p>| class="boton"/g, '') }
+  ? { ...p, datos: String(p.datos).replace(/^.*<main[^>]*>/s, '').replace(/<\/?p>| class="boton"/g, '').replace('no administra Report Server.', 'no administra Bragi.') }
   : p);
 
 const sinBase = process.env.RS_PRUEBA_BD ? false : 'falta RS_PRUEBA_BD=host:puerto:usuario:clave:base, una MariaDB de pruebas';
