@@ -1,4 +1,7 @@
-# Report Server
+# Bragi
+
+Antes, Report Server. Es el nombre que se ve; el repositorio, el identificador (`report-server`), el grupo
+`ReportServer` y la dirección por dentro siguen igual, porque ahí están las conexiones.
 
 Informes en PDF para todas las apps del servidor DEV/PRO, como Crystal Reports pero en la web y open
 source: las plantillas se diseñan en la propia pantalla (arrastrar textos, tablas, imágenes, QR…), se
@@ -17,7 +20,7 @@ PDF, Express y SQLite. Sin LibreOffice: un PDF tarda décimas de segundo.
 
 ## Cómo genera una app
 
-1. En Report Server → **Llaves**, crea una para la app (`soporte`, `tareas`…). Se ve una sola vez.
+1. En Bragi → **Llaves**, crea una para la app (`soporte`, `tareas`…). Se ve una sola vez.
 2. Ponla en el `app.env` de esa app, en el servidor:
    `/opt/apps/servidor/apps/<app>/<entorno>/app.env` → `REPORT_LLAVE=rs_…` y
    `REPORT_URL=http://report-server-<entorno>:3000` (por dentro, sin salir a internet).
@@ -113,7 +116,7 @@ texto (`2026-10-12`), listas para `comoFecha`.
 
 ## Llevarlas a otro sitio
 
-Una app puede enlazar directamente a una plantilla: `<dirección del Report Server>/#/plantillas/<nombre>`
+Una app puede enlazar directamente a una plantilla: `<dirección de Bragi>/#/plantillas/<nombre>`
 (o la de siempre, `#editar=<nombre>`) abre el diseñador con ella (si ya hay sesión).
 
 **Descargar** da una plantilla (diseño, grupo, consultas y datos de ejemplo) en un `.json`; **Descargar
@@ -137,7 +140,8 @@ rehacerlas en el diseñador. La de ejemplo se cambia sola.
 
 En Ajustes del servidor: **Añadir una aplicación** `larceing/report-server`, **Poner** en DEV la
 versión (`sha-xxxxxxx`, la del último push a `main`), probar en `dev.<dominio>/report-server/`,
-**Pasar a PRO**. El paquete de GHCR nace privado: hay que hacerlo público una vez.
+**Pasar a PRO**. Para entrar por `/bragi/`, en *Añadir* → *Entrar por otra dirección*; la `ruta` de
+`servidor.json` no se toca, porque de ella salen los datos y el login. El paquete de GHCR nace privado: hay que hacerlo público una vez.
 
 ## En local
 

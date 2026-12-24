@@ -33,7 +33,7 @@ test('salud, sesión, API con versión, errores y registro de cambios', async ()
       ok: true, version: 'sha-prueba', entorno: 'local', auth: 'local', base_de_datos: 'bien', esquema: 2
     });
     assert.deepStrictEqual((await cliente(h.url, { 'x-forwarded-prefix': '/report-server' })('GET', '/api/sesion')).datos, {
-      app: 'Report Server', version: 'sha-prueba', entorno: 'local', portada: '/', auth: 'local', usuario: { usuario: 'local', rol: 'admin' }
+      app: 'Bragi', version: 'sha-prueba', entorno: 'local', portada: '/', auth: 'local', usuario: { usuario: 'local', rol: 'admin' }
     });
     const api = (await c('GET', '/api/v1/openapi.json')).datos;
     assert.deepStrictEqual(Object.keys(api.paths).sort(), RUTAS);

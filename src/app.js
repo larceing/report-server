@@ -55,7 +55,7 @@ function crear() {
   app.get('/api/sesion', ruta(async (req, res) => {
     const usuario = await cuenta.usuario(req);
     res.json({
-      app: 'Report Server', version: VERSION, entorno: entorno(), portada: portadaDe(req.prefijo),
+      app: 'Bragi', version: VERSION, entorno: entorno(), portada: portadaDe(req.prefijo),
       auth: sso.activo() ? 'sso' : 'local', usuario: usuario ? { usuario, rol: 'admin' } : null
     });
   }));
